@@ -1,7 +1,7 @@
 /* Published reviews. Add only reviews Ger has approved.
-   service: 'app' | 'pd' | 'massage' | 'counselling'   rating: 1-5   free: true if they got free access for an honest review */
+   service: 'app' | 'pd' | 'massage' | 'counselling'   rating: 1-5 */
 var WM_REVIEWS = [
-  // { service: 'app', rating: 5, name: 'Sarah K.', place: 'Carlow', date: '2026-12-08', text: '…', free: true },
+  // { service: 'app', rating: 5, name: 'Sarah K.', place: 'Carlow', date: '2026-12-08', text: '…' },
 ];
 (function () {
   var list = document.getElementById('rv-list'); if (!list) return;
@@ -20,7 +20,7 @@ var WM_REVIEWS = [
       s.textContent = '★★★★★'.slice(0, r.rating) + '☆☆☆☆☆'.slice(0, 5 - r.rating);
       var q = document.createElement('blockquote'); q.style.margin = '10px 0 0'; q.textContent = r.text;
       var m = document.createElement('figcaption'); m.className = 'rv-meta';
-      m.textContent = r.name + (r.place ? ', ' + r.place : '') + ' · ' + names[r.service] + (r.free ? ' · Received free access in return for an honest review' : '');
+      m.textContent = r.name + (r.place ? ', ' + r.place : '') + ' · ' + names[r.service];
       c.appendChild(s); c.appendChild(q); c.appendChild(m); list.appendChild(c);
     });
   }
