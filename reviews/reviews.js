@@ -1,5 +1,5 @@
 /* Published reviews. Add only reviews Ger has approved.
-   service: 'app' | 'pd' | 'massage' | 'counselling'   rating: 1-5 */
+   service: 'app' | 'pd' | 'massage' | 'counselling'   rating: 1-5   anon: true to show as 'Anonymous' */
 var WM_REVIEWS = [
   // { service: 'app', rating: 5, name: 'Sarah K.', place: 'Carlow', date: '2026-12-08', text: '…' },
 ];
@@ -20,7 +20,7 @@ var WM_REVIEWS = [
       s.textContent = '★★★★★'.slice(0, r.rating) + '☆☆☆☆☆'.slice(0, 5 - r.rating);
       var q = document.createElement('blockquote'); q.style.margin = '10px 0 0'; q.textContent = r.text;
       var m = document.createElement('figcaption'); m.className = 'rv-meta';
-      m.textContent = r.name + (r.place ? ', ' + r.place : '') + ' · ' + names[r.service];
+      m.textContent = (r.anon ? 'Anonymous' : r.name + (r.place ? ', ' + r.place : '')) + ' · ' + names[r.service];
       c.appendChild(s); c.appendChild(q); c.appendChild(m); list.appendChild(c);
     });
   }
