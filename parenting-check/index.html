@@ -42,14 +42,15 @@
 <header class="header">
   <a class="brand" href="/" aria-label="WellMind home"><span class="brand-type">WellMind<small>WITH GER BOLAND</small></span></a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button>
-  <nav id="navigation" aria-label="Main navigation"><a href="/#sessions">Sessions</a><a href="/well-mind-app/">The app</a><a href="/gift/">Give as a gift</a><a href="#gift-questions">Questions</a><a class="nav-cta" href="https://buy.stripe.com/bJedR8fPr4g63Yz6PO1kA05" data-wm-gift>Buy a gift</a></nav>
+  <nav id="navigation" aria-label="Main navigation"><a href="/#sessions">Sessions</a><a href="/well-mind-app/">The app</a><a href="/gift/">Give as a gift</a><a href="/#questions">Questions</a><a href="/parenting-check/" aria-current="page">Parenting check</a><a class="nav-cta" href="https://buy.stripe.com/bJedR8fPr4g63Yz6PO1kA05" data-wm-gift>Buy a gift</a></nav>
 </header>
 <main id="main">
 <section class="pc-intro">
 <p class="eyebrow">WELL MIND · FOR PARENTS</p>
 <h1>The 4-minute <em>parenting check</em></h1>
 <p>Tusla's guidance explains what children need protecting from, but not what “good enough” looks like day to day. This free check turns the national guidance (Children First, 2017) into simple, everyday standards. Answer a few questions, see where you stand, and get a step-by-step plan that starts with one small daily habit.</p>
-<p class="upd">Private: your answers stay on your device and are never saved or sent. Prefer to read? <a href="/parenting-check/minimum-parenting-standards.pdf">Download the full parenting guide (PDF)</a>.</p>
+<p class="upd" style="display:flex;align-items:center;gap:12px"><img src="/assets/ger-boland-sm.jpg" alt="" width="44" height="44" style="border-radius:50%">Created by Ger Boland · Well Mind</p>
+<p class="upd">An independent resource, not a Tusla tool. Private: your answers stay on your device and are never saved or sent. Prefer to read? <a href="/parenting-check/minimum-parenting-standards.pdf">Download the full parenting guide (PDF)</a>.</p>
 </section>
 <div id="pc">
 <div class="pc-wrap" id="app">
@@ -65,6 +66,7 @@
     </ul>
     <button class="btn" id="start">Start the check</button>
     <p class="small" style="margin-top:18px">Private: your answers stay on this screen and are not saved or sent anywhere.</p>
+    <p class="small">Created by Ger Boland, Well Mind. An independent resource; not a Tusla tool.</p>
   </section>
 </div>
 </div>
@@ -149,6 +151,10 @@ const ALL=[
   tip:"Living with ongoing conflict harms children even when they are not the target.",
   act:"Agree with the other adult: no arguments in front of the children; finish disagreements in private.",
   now:"Keep the children out of the room for any argument. If you are afraid of someone at home, call 112 in danger, or Women's Aid (1800 341 900, 24 hours) or Men's Aid (01 554 3811) for support."},
+ {a:"Co-parenting",q:"How do the adults caring for the children share the parenting?",st:"calm",cop:1,
+  o:[["We share it and back each other up",0],["There is no other parent or carer involved",0],["I do most of it, but we agree on the basics",1],["I do almost everything, and the other parent undermines the rules or causes conflict",2]],
+  tip:"You can only control your own part. Children cope with two different parenting styles far better than with constant conflict between them. See 'When the other parent isn't on board' in your results.",
+  act:"Agree two or three non-negotiables with the other parent at a calm time (for example bedtime, screens, no shouting at the children). If you can't agree, keep your own rules steady and calm."},
  {a:"Expectations",q:"Are your expectations right for their age?",st:"calm",
   o:[["Yes: chores and responsibilities suit their age",0],["Sometimes more than ideal, like often minding younger siblings",1],["They regularly look after siblings or me, or carry adult worries",2]],
   tip:"Children can help at home, but they should never be the carer.",
@@ -243,6 +249,8 @@ function result(){
     ["Some things need action today","Deal with the alarms first. Your plan is there for what comes next."]];
   const yourSafe=Q.findIndex(q=>q.a==="Your safety");
   const aggressive=yourSafe>-1&&L[yourSafe]>=2;
+  const copi=Q.findIndex(q=>q.cop);
+  const coparent=copi>-1&&L[copi]>=1;
   const honest=worst>=2;
   const summary=Q.map((q,k)=>`${LBL[L[k]].toUpperCase()} - ${q.q} ${q.o[ans[k]][0]}`).join('\n');
 
@@ -262,6 +270,9 @@ function result(){
   const notes=[];
   if(aggressive)notes.push(['When your child is aggressive',`<p>A safe home includes you. Children First is about keeping children safe, and a home where a child is violent isn't safe for anyone, including the child and any brothers or sisters. Setting a firm limit on violence, and calling the Gardaí when someone is in danger, is part of keeping a safe home. It is not failing your child.</p>
     <ul><li>Don't fight back, and only hold a child if it's needed to stop someone getting hurt.</li><li>In the heat of the moment, leave the room with any other children. Don't try to win the argument or take devices away mid-row.</li><li>Set limits on gaming and screens at a calm time, bring them in gradually, and if you can, have another adult there.</li><li>Afterwards, when things are calm, tell your child clearly and briefly: "Violence in this house is not OK. I won't accept it, and I'm getting help."</li><li>Keep a simple written record of incidents: date, what happened, and who was there.</li><li>Get support built for this: Parentline (01 873 3500) offers support for child-to-parent violence. Non-Violent Resistance (NVR) programmes run in many areas; ask Parentline, your GP or local family support.</li></ul>`]);
+  if(coparent)notes.push(["When the other parent isn't on board",`<p>Being the parent who does everything is exhausting and lonely, and it isn't a failure on your part. You can't control how the other parent behaves, but you can control a lot of what your children experience.</p>
+    <ul><li>Put your energy where you have control: your own consistency, your daily one-to-one time, and staying calm.</li><li>At a calm moment, agree two or three non-negotiables and write them down. Don't try to win every battle.</li><li>Never argue about parenting in front of the children, and don't criticise the other parent to them. Children love both parents, and they feel the criticism as being about them.</li><li>"In this house, the rule is…" works. Different rules in two places are fine as long as each one is steady.</li><li>You can't carry a whole family alone. Get support for yourself: Parentline (01 873 3500), or a Meitheal (see below). If your relationship has broken down or you are separated, the Legal Aid Board's Family Mediation Service is free; each parent contacts it separately to make an appointment.</li></ul>
+    <p><strong>If the other parent's behaviour is harming the children</strong>, for example drinking while minding them, violence, or frightening or belittling them, it is no longer a difference in parenting style. Irish law treats <em>allowing</em> a child to be ill-treated as ill-treatment, so the parent who can protect must act. Keep the children away from that behaviour, write down what happens, get advice (Women's Aid, Men's Aid, your GP or a solicitor), and call 112 if anyone is in danger.</p>`]);
   if(SITS.has('pnd'))notes.push(['If you have ADHD, autism, or a condition that makes life harder',`<p>The minimum standards are about what your child gets, not about you doing it all alone. <strong>Using help counts.</strong> Children First recognises that some parents are unable, for a range of reasons, to meet every need, and the response it describes is support, not blame. Struggling with the demands of parenting, especially screens and technology, is not a moral failure. It is a signal to build more support around you.</p>
     <ul><li>Put the structure outside your head: phone alarms for meals and bedtime, and a picture routine on the fridge.</li><li>Rotate five or six simple meals, so there are no daily decisions.</li><li>Do hard tasks with someone else present, even on a video call.</li><li>Change one thing at a time. The plan is slow on purpose.</li><li>Ask your GP about support for yourself too.</li></ul>
     <p>One honest line: the safety rules (no hitting, never leaving young children alone, no drink or drugs while minding them) are the same for everyone. Everything else can be built up at your own pace.</p>`]);
@@ -278,20 +289,23 @@ function result(){
    <li>Tusla must assess every report. Often that leads to family support. Where the risk is serious, it can lead to a child protection plan and the child being listed on the national Child Protection Notification System.</li>
    <li>If a child isn't safe at home, the courts can make supervision or care orders, and the Gardaí can take a child to safety straight away if there is an immediate, serious risk.</li>
    <li>Hitting a child is assault. Since 2015, "reasonable chastisement" is no longer a defence in Ireland.</li></ul>
-   <p><strong>None of that has to happen.</strong> The national guidance says that, with support, most families can make the changes they need. Change starts with the steps on this page, today.</p></section>`:''}
+   <p><strong>None of that has to happen.</strong> The national guidance says that, with support, most families can make the changes they need. Change starts with the steps on this page, today. If you'd like help before anyone else gets involved, you can ask for a Meitheal yourself (see below).</p></section>`:''}
   ${notes.length?`<h2 style="margin-top:26px">Notes for your situation</h2>${notes.map(x=>`<details class="note"><summary>${esc(x[0])}</summary>${x[1]}</details>`).join('')}`:''}
   <details class="all"><summary>See all your answers and the detail behind them</summary>
    ${Q.map((q,k)=>k).sort((x,y)=>L[y]-L[x]).map(k=>`<div class="row"><h3><span class="lamp l${L[k]}"></span>${esc(Q[k].q)}</h3><p class="small">You said: ${esc(Q[k].o[ans[k]][0])}</p>${L[k]?`<p>${esc(Q[k].tip)}</p>`:''}</div>`).join('')}
   </details>
   <div class="help"><strong>If and when you want support</strong>
    <p class="small" style="margin:4px 0 0">You can follow every step on this page on your own. These are here when you're ready.</p>
-   <ul><li>Parentline, for any parenting worry: 01 873 3500, <a href="https://www.parentline.ie/">parentline.ie</a></li>
+   <ul><li><strong>Meitheal (Tusla family support):</strong> if your family needs help from more than one service, you can ask for a Meitheal yourself through your local Child and Family Support Network. It is voluntary and led by you, and one lead practitioner brings the right supports together. <a href="https://www.tusla.ie/services/family-community-support/prevention-partnership-and-family-support/i-am-a-parent/meitheal_2/">About Meitheal on tusla.ie</a></li>
+   <li>Parentline, for any parenting worry: 01 873 3500, <a href="https://www.parentline.ie/">parentline.ie</a></li>
    <li>Tusla Parenting24seven and family support: <a href="https://www.tusla.ie/parenting-24-seven/">tusla.ie/parenting-24-seven</a>. Family support is voluntary and is not a child-protection referral.</li>
    <li>Your GP, for your own health, mood, alcohol or drug use</li>
+   <li>Legal Aid Board Family Mediation Service (free), if parents are separated or the relationship has broken down: <a href="https://www.legalaidboard.ie/en/our-services/family-mediation/">legalaidboard.ie</a></li>
+   <li>Barnardos Parental Advocacy helpline, if Tusla is involved with your family: 1800 333 355</li>
    <li>Women's Aid (24 hours): 1800 341 900 · Men's Aid: 01 554 3811</li>
    <li>Samaritans (24 hours): 116 123 · Childline (for children and teenagers): 1800 66 66 66</li>
    <li>If anyone is in danger right now: 112 or 999</li></ul></div>
-  <p class="small">This check is for reflection. It is not an assessment by Tusla or any service, and a score cannot show that a child is safe or unsafe. It is based on the definitions in Children First: National Guidance (2017) and Tusla's public guidance for parents.</p>
+  <p class="small">This check was created by Ger Boland at Well Mind. It is an independent resource for reflection: it is not a Tusla tool, is not endorsed by Tusla, and a score cannot show that a child is safe or unsafe. It draws on the definitions in Children First: National Guidance (2017) and Tusla's public guidance for parents.</p>
   <div class="actions"><button class="btn" id="again">Take it again</button><button class="btn ghost" id="copy">Copy my answers</button></div>
   <p class="small" id="msg" role="status"></p>`;
 

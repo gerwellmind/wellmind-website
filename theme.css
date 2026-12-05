@@ -173,3 +173,7 @@ footer a{color:#f7e2ad}
 
 /* Ger photo in About */
 .about-photo{padding:0}.about-photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* menu fits on small laptops (added with Parenting check link) */
+@media(min-width:801px) and (max-width:1080px){.header{padding-inline:24px;gap:16px}.header nav{gap:13px;font-size:.8rem}.header nav a{white-space:nowrap}.header .nav-cta{padding:10px 15px}.brand-type{font-size:1.75rem}}
+@media(min-width:801px) and (max-width:920px){.header nav{gap:10px;font-size:.74rem}.brand-type{font-size:1.5rem}.brand-type small{white-space:nowrap;font-size:.55rem}.header .nav-cta{padding:9px 12px}}
