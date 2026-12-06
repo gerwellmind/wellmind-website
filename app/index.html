@@ -872,6 +872,39 @@ body.tod-day #sky::after{opacity:1;background:radial-gradient(900px 520px at 70%
 .upd .upd-x{flex:0 0 auto;background:none;border:0;color:var(--muted);font-size:20px;padding:4px 2px;cursor:pointer;line-height:1}
 @keyframes updpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.upd{transition:none}.upd .upd-ic{animation:none}}
+
+/* search + calculator (Dec 2026) */
+.srch{display:flex;align-items:center;gap:8px;margin:14px 0 0;padding:4px 6px 4px 14px;border-radius:18px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.srch:focus-within{box-shadow:inset 0 0 0 2px #ecc97f}
+.srch input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:12px 0;outline:none;-webkit-appearance:none;appearance:none}
+.srch input::placeholder{color:var(--muted)}
+.srch input::-webkit-search-cancel-button{display:none}
+.srch-x{border:0;background:rgba(255,255,255,.1);color:var(--ink);width:32px;height:32px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer}
+.srch.big{margin:6px 0 4px;padding:6px 8px 6px 16px}.srch.big input{font-size:17px;padding:14px 0}
+#srch-res:empty{display:none}
+.srch-list{display:grid;gap:8px;margin-top:10px}
+.srch-item{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:var(--ink);text-decoration:none}
+.srch-item .ic{width:30px;text-align:center;font-size:18px;flex:0 0 auto}
+.srch-item>span:nth-child(2){flex:1;min-width:0}.srch-item b{display:block;font-size:15px}.srch-item small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.srch-item em{font-style:normal;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);flex:0 0 auto}
+.srch-none{margin:12px 4px 0;color:var(--muted);font-size:14px}.srch-none a{color:#ecc97f}
+.srch-sugg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 6px;color:var(--muted);font-size:13px}
+.srch-sugg button{border:0;border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.07);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.srch-top{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.07);text-decoration:none;font-size:15px;margin-right:6px}
+.calc select{width:100%;border:0;border-radius:14px;padding:13px 15px;background:#f1ebdd;color:#1d2b26;box-shadow:inset 0 0 0 1px rgba(29,43,38,.08);font-size:16px}
+.calc .field{margin-bottom:14px}
+.calc .field label{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.calc-unit{border:0;background:none;color:#2b6b5b;font:inherit;font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer;padding:0}
+.grid2.tight{gap:8px;grid-template-columns:1fr 1fr!important}
+.calc-out{margin-top:20px;padding-top:18px;border-top:1px solid rgba(29,43,38,.1)}
+.calc-wait{padding:14px;border-radius:14px;background:#efe8da;color:#4a5953;font-size:14px;text-align:center}
+.calc-rows{display:grid;gap:8px}
+.calc-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:#f1ebdd}
+.calc-row.main{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 35%,#fff),#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent)}
+.calc-row b{display:block;color:#1d2b26;font-size:15px}.calc-row small{display:block;color:#6b7a73;font-size:12.5px}
+.calc-row strong{font-family:var(--display);font-size:24px;color:#1d2b26;white-space:nowrap}.calc-row strong small{display:inline;font-family:inherit;font-size:13px}
+.calc .btn.ghost{color:#1d2b26;box-shadow:inset 0 0 0 1px rgba(29,43,38,.2)}
+.calc-how{margin-top:14px;font-size:13px;color:#4a5953}.calc-how summary{cursor:pointer;font-weight:600;color:#2b6b5b}
 </style>
 <!-- GoatCounter: cookie-free, no personal data -->
 <script>window.goatcounter={path:function(p){return p.split('?')[0]}};window.wmEv=function(n){var t=0,f=function(){if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:n,title:n,event:true})}else if(t++<40){setTimeout(f,250)}};f()};(function(){var q=location.search+location.hash;if(/unlock[=\/]LIFE-/.test(q))wmEv('purchase-app');else if(/unlock[=\/]GIFT-/.test(q))wmEv('gift-opened');if(/\/gift\/card-/.test(location.pathname)&&/order=/.test(location.search))wmEv('purchase-gift')})()</script>
@@ -1316,6 +1349,7 @@ const FIND = [
   ['How can I set a boundary?', { label: 'Boundary builder', to: 'uy-10-3' }, { label: 'Healthy boundaries', to: 'uy-10' }],
   ['How can I feel more understood?', { label: 'The care I receive', to: 'uy-06-10' }, { label: 'Did we reach each other?', to: 'uy-06' }],
   ['How do I eat in a way that suits me?', { label: 'Food totals', to: 'food' }, { label: 'Food & body care', to: 'ew-03' }],
+  ['How many calories and how much protein does someone need?', { label: 'Calorie & protein calculator', to: 'calc' }, { label: 'Food & body care', to: 'ew-03' }],
   ['How do I use my phone more on purpose?', { label: 'Protect my attention', to: 'ew-04-2' }, { label: 'Screen time & attention', to: 'ew-04' }],
   ['How can I be fairer to myself?', { label: 'Dear me', to: 'uy-13-2' }, { label: 'Self-compassion', to: 'uy-13' }],
   ['How do I choose a next step?', { label: 'My first GROW', to: 'uy-14-8' }, { label: 'Wheel of Life & GROW', to: 'ew-06' }],
@@ -1841,9 +1875,9 @@ function setToggle(key, on) {
 
 // ---------------- shell ----------------
 const NAV = [['home', '✦', 'Home'], ['today', '☾', 'Today'], ['track', '◎', 'Track'], ['tools', '✧', 'Toolkit'], ['me', '♡', 'Me']];
-const SECTION = { focus: 'home', reminders: 'me', home: 'home', find: 'home', path: 'home', today: 'today', week: 'today', track: 'track', moods: 'track', feelings: 'track', food: 'track', move: 'track', checkin: 'track', progress: 'track', tools: 'tools', calm: 'tools', minute: 'tools', me: 'me', profile: 'me', share: 'me', about: 'me' };
+const SECTION = { focus: 'home', reminders: 'me', home: 'home', find: 'home', calc: 'tools', path: 'home', today: 'today', week: 'today', track: 'track', moods: 'track', feelings: 'track', food: 'track', move: 'track', checkin: 'track', progress: 'track', tools: 'tools', calm: 'tools', minute: 'tools', me: 'me', profile: 'me', share: 'me', about: 'me' };
 function navbar(on) { return `<div class="navbar"><nav aria-label="Main">${NAV.map(([r, i, l]) => `<a href="#${r}" class="${on === r ? 'on' : ''}" ${on === r ? 'aria-current="page"' : ''}><span aria-hidden="true">${i}</span>${l}</a>`).join('')}</nav></div>`; }
-function topbar() { return `<div class="topbar"><a class="brand" href="#home" aria-label="Well Mind home"><span class="mark"><img src="assets/emblem.webp" alt="" width="30" height="30"></span><span>Well Mind</span></a><div class="spacer"></div><span class="pill" title="Points you earn for using the app">⭐ <b data-sparks>${sparks()}</b> pts</span><button class="support-btn" data-act="support">Need support?</button></div>`; }
+function topbar() { return `<div class="topbar"><a class="brand" href="#home" aria-label="Well Mind home"><span class="mark"><img src="assets/emblem.webp" alt="" width="30" height="30"></span><span>Well Mind</span></a><div class="spacer"></div><a class="srch-top" href="#find" aria-label="Search">🔍</a><span class="pill" title="Points you earn for using the app">⭐ <b data-sparks>${sparks()}</b> pts</span><button class="support-btn" data-act="support">Need support?</button></div>`; }
 function warnings() {
   let w = '';
   if (eLocked) w += '<div class="warn">Your earlier journal entries on this device couldn’t be read, so they have been left untouched and nothing new will overwrite them. Please contact Ger before continuing.</div>';
@@ -2165,6 +2199,7 @@ function homeView() {
   const fk = focusList()[0], F = fk ? FOCUS[fk] : null, fDone = F ? F.ch.filter(([a, b]) => isLit(a, b)).length : 0;
   const extras = quests.filter((q) => !q.includes('#today-am') && !q.includes('#today-pm'));
   return page('home', `${hero(`${greeting()}${name ? ', ' + esc(name) : ''}`, 'Your <em>Well Mind</em>', 'Here is your plan for today.')}
+  ${searchBox(false)}
   ${newStyleCard()}
   ${todayPlanHtml()}
   ${showInstallCard() ? installCard() : ''}
@@ -2255,7 +2290,7 @@ function weekView() {
 
 // ---------------- FIND ----------------
 function findView() {
-  return page('home', `${hero('Choose a question', 'Find what <em>you need</em>', '<b>Do it</b> opens a practical exercise; <b>Understand it</b> offers more explanation.')}<div class="list">${FIND.map(([q, d, u]) => `<div class="find-row"><h3>${esc(q)}</h3><div class="two"><a class="btn small" href="#${d.to}">Do it · ${esc(d.label)}</a><a class="btn small ghost" href="#${u.to}">Understand it · ${esc(u.label)}</a></div></div>`).join('')}</div>
+  return page('home', `${hero('Search or choose a question', 'Find what <em>you need</em>', 'Type a word, or pick a question below. <b>Do it</b> opens a practical exercise; <b>Understand it</b> offers more explanation.')}${searchBox(true)}<h3 class="ph" style="margin:22px 0 10px">Or choose a question</h3><div class="list">${FIND.map(([q, d, u]) => `<div class="find-row"><h3>${esc(q)}</h3><div class="two"><a class="btn small" href="#${d.to}">Do it · ${esc(d.label)}</a><a class="btn small ghost" href="#${u.to}">Understand it · ${esc(u.label)}</a></div></div>`).join('')}</div>
   <div style="margin-top:18px">${bookCard(true)}</div>`);
 }
 
@@ -2286,6 +2321,7 @@ function foodView() {
   const box = (k, unit, step) => `<div class="field total-field"><label for="dt-${k}">${NUTR[k][0]}</label><div class="input-unit"><input id="dt-${k}" type="number" inputmode="decimal" min="0" max="${DAILY_BOUNDS[DAY_KEYS[k]][1]}" step="${step}" placeholder="${tg[k] ? 'target ' + tg[k] : '—'}" value="${m[k] ?? ''}" data-daytotal="${k}"><span>${unit}</span></div></div>`;
   const rows = Array.from({ length: 10 }, (_, i) => shift(fDate, -i)).map((d) => { const t = dayTotals(d), g = currentTargets(d); const cell = (k) => (t[k].count ? `${Math.round(t[k].value)}${g[k] ? `<small>/${g[k]}</small>` : ''}` : '—'); return `<tr class="${d === fDate ? 'current' : ''}"><th>${pretty(d)}</th><td>${cell('calories')}</td><td>${cell('protein')}</td><td>${cell('carbs')}</td><td>${cell('fat')}</td></tr>`; });
   return page('track', `${hero('Food', 'Your food <em>totals</em>', 'Log meals in MyFitnessPal or any food app you like, then add the day’s totals here — it takes a few seconds.')}
+  <a class="glass myfocus" href="#calc" style="margin-bottom:14px;--c:#b6f08f"><span class="fi">🧮</span><span><small>For you or a friend</small><b>Calorie &amp; protein calculator</b><small>How much does someone need each day?</small></span><span class="go">›</span></a>
   ${dateStepper(fDate, 'fday')}
   <article class="cardx" style="--c:#b6f08f">${ring(fDate)}${macroBars(fDate)}${tr ? '' : '<div class="note">No daily targets yet. <a href="#profile">Set targets in your profile</a>.</div>'}
   <h3 class="ph">${fDate === today() ? 'Today’s' : 'This day’s'} totals</h3><p class="small" style="color:#6b7a73">In MyFitnessPal, use the <b>Totals</b> line at the end of the day’s diary. Fill in what you track.</p>${legacyN ? `<div class="note">You logged ${legacyN} food${legacyN > 1 ? 's' : ''} for this day in the earlier food diary, and those are counted. Typing totals here replaces them for this day.</div>` : ''}<div class="totals-grid">${box('calories', 'kcal', 1)}${box('protein', 'g', 0.1)}${box('carbs', 'g', 0.1)}${box('fat', 'g', 0.1)}</div><p class="small saved-note" style="color:#6b7a73">${dayManualAny(fDate) ? '✓ Saved on this device.' : 'Saves as you type.'}</p></article>
@@ -2442,7 +2478,7 @@ function focusAskView() {
 
 // ---------------- TOOLS ----------------
 function toolsView() {
-  const items = [['#feelings', '🎨', 'My feelings', 'Tap how you feel and colour in a box'], ['#minute', '◌', 'One-minute pause', 'Choose an anchor and notice'], ['#uy-08-3', '✺', 'Two-minute pause', 'A guided pause for when anger rises'], ['#uy-10-3', '▢', 'Boundary builder', '“When…, it affects… I am asking for…”'], ['#uy-02-1', '◆', 'Values card sort', U.values.three.length === 3 ? 'Your three: ' + U.values.three.join(', ') : 'Ten, then five, then three'], ['#ew-06-2', '✹', 'Wheel of Life', snapshots().length ? `${snapshots().length} snapshot(s) saved` : 'Score eight areas of life'], ['#ew-02-4', '♡', 'My low-energy plan', 'A smaller, kinder version of the day'], ['#ew-01-2', '☾', 'An evening routine', 'A wind-down that fits your life'], ['#uy-13-2', '✉', 'Dear me', 'A letter in the tone of a respected friend'], ['#uy-01-3', '✦', 'Reflection or rumination?', 'Notice which is happening; set a stopping point'], ['#find', '🧭', 'Find what you need', 'Thirteen questions, two routes each'], ['#week', '🗓', 'My week in view', 'Notice a pattern']];
+  const items = [['#feelings', '🎨', 'My feelings', 'Tap how you feel and colour in a box'], ['#minute', '◌', 'One-minute pause', 'Choose an anchor and notice'], ['#uy-08-3', '✺', 'Two-minute pause', 'A guided pause for when anger rises'], ['#uy-10-3', '▢', 'Boundary builder', '“When…, it affects… I am asking for…”'], ['#uy-02-1', '◆', 'Values card sort', U.values.three.length === 3 ? 'Your three: ' + U.values.three.join(', ') : 'Ten, then five, then three'], ['#ew-06-2', '✹', 'Wheel of Life', snapshots().length ? `${snapshots().length} snapshot(s) saved` : 'Score eight areas of life'], ['#ew-02-4', '♡', 'My low-energy plan', 'A smaller, kinder version of the day'], ['#ew-01-2', '☾', 'An evening routine', 'A wind-down that fits your life'], ['#uy-13-2', '✉', 'Dear me', 'A letter in the tone of a respected friend'], ['#uy-01-3', '✦', 'Reflection or rumination?', 'Notice which is happening; set a stopping point'], ['#calc', '🧮', 'Calorie & protein calculator', 'For you or a friend — nothing is saved'], ['#find', '🧭', 'Find what you need', 'Search, or pick from fourteen questions'], ['#week', '🗓', 'My week in view', 'Notice a pattern']];
   return page('tools', `${hero('Toolkit', 'Quick <em>tools</em>', 'The most useful exercises, one tap away.')}<div class="list">${items.map(([h, i, t, s]) => `<a class="item" href="${h}"><span class="ic" aria-hidden="true">${i}</span><span><b>${esc(t)}</b><small>${esc(s)}</small></span><span class="go" aria-hidden="true">›</span></a>`).join('')}</div>`);
 }
 let calmVal = 3;
@@ -3583,6 +3619,7 @@ function render() {
   else if (r === 'focus') html = focusView();
   else if (r === 'reminders') html = remindersView();
   else if (r === 'week') html = weekView();
+  else if (r === 'calc') html = calcView();
   else if (r === 'find') html = findView();
   else if (r === 'path') html = pathView();
   else if (r === 'track') html = trackView();
@@ -3603,6 +3640,7 @@ function render() {
   app.innerHTML = html;
   document.title = P ? `${P.ch.title} · Well Mind` : 'Well Mind · Your journal';
   afterRender(app, r, P);
+  try { extrasAfterRender(app, r); } catch (e) { console.warn(e); }
   if (r === 'restore') restoreSheet();
   dir = 1;
 }
@@ -3772,10 +3810,191 @@ document.addEventListener('click', (e) => {
   }
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeOverlay(); if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.insight')) { e.preventDefault(); e.target.classList.toggle('flip'); } });
+// ================= SEARCH + CALORIE & PROTEIN CALCULATOR (added Dec 2026) =================
+// Search: a box on Home and on "Find what you need" (#find), plus a 🔍 in the top bar.
+// Calculator (#calc): works out calories and protein for anyone (you or a friend). Nothing is saved.
+
+const SRCH_SCREENS = [
+  ['calc', '🧮', 'Calorie & protein calculator', 'How many calories and how much protein someone needs — for you or a friend', 'calories kcal protein macros nutrition diet eat eating food how much need weight lose loss gain muscle maintenance energy bmr tdee calculator calculate friend client'],
+  ['food', '❦', 'Food totals', 'Add a day’s calories, protein, carbs and fat', 'food calories kcal protein carbs fat macros myfitnesspal log diary eat eating meals nutrition'],
+  ['profile', '◎', 'Profile & my targets', 'Your age, height, weight, goal and daily targets', 'profile targets goal weight height age calories protein settings name'],
+  ['today-am', '☀', 'Morning check-in', 'Sleep, mood, today’s priorities and a morning meditation', 'morning check in mood sleep priorities meditation start day'],
+  ['today-pm', '☾', 'Evening check-in', 'How did today go? Steps and an evening meditation', 'evening night check in close day steps meditation wind down'],
+  ['today', '☾', 'Today', 'Your full check-in for today', 'today check in daily journal diary write'],
+  ['feelings', '🎨', 'My feelings', 'Tap how you feel and colour in a box', 'feelings feel mood emotions happy sad angry anxious stressed calm grateful proud log tracker'],
+  ['moods', '🙂', 'My moods', 'Your moods by day, week or month', 'moods mood emoji history week month pattern'],
+  ['move', '✶', 'Movement', 'Walks, strength, stretching and steps', 'movement move exercise walk walking steps activity gym strength stretch training workout'],
+  ['week', '🗓', 'My week in view', 'Notice a pattern across the week', 'week pattern overview summary'],
+  ['checkin', '◷', 'Weekly check-in', 'How did this week go?', 'weekly check in review week'],
+  ['progress', '◷', 'Past check-ins', 'Look back at earlier check-ins', 'past history progress previous'],
+  ['reminders', '🔔', 'Reminders', 'A nudge each morning and evening', 'reminders reminder notification notifications alarm calendar push'],
+  ['path', '🗺', 'My path', 'All the chapters, in order', 'path chapters journey all list map'],
+  ['focus', '✧', 'My focus', 'Choose one area to work on', 'focus area goal choose change'],
+  ['tools', '🧰', 'Toolkit', 'The most useful exercises, one tap away', 'tools toolkit exercises'],
+  ['minute', '◌', 'One-minute pause', 'Choose an anchor and notice', 'pause breathe breathing minute calm panic anxious overwhelmed grounding'],
+  ['share', '✉', 'Share with Ger', 'Send your answers to Ger by email', 'share send email ger therapist results'],
+  ['me', '♡', 'Me', 'Back up, badges and settings', 'me backup back up restore badges settings reset install phone'],
+  ['about', 'ⓘ', 'About Well Mind', 'What this app is and who made it', 'about info help privacy'],
+];
+const SRCH_TOOLS = [
+  ['uy-08-3', '✺', 'Two-minute pause', 'A guided pause for when anger rises', 'anger angry temper rage pause calm'],
+  ['uy-10-3', '▢', 'Boundary builder', '“When…, it affects… I am asking for…”', 'boundary boundaries say no saying no limits'],
+  ['uy-02-1', '◆', 'Values card sort', 'Ten, then five, then three', 'values what matters'],
+  ['ew-06-2', '✹', 'Wheel of Life', 'Score eight areas of life', 'wheel life balance areas score'],
+  ['ew-02-4', '♡', 'My low-energy plan', 'A smaller, kinder version of the day', 'low energy tired exhausted fatigue bad day'],
+  ['ew-01-2', '☾', 'An evening routine', 'A wind-down that fits your life', 'evening routine sleep bed bedtime wind down insomnia'],
+  ['uy-13-2', '✉', 'Dear me', 'A letter in the tone of a respected friend', 'letter self compassion kind critic'],
+  ['uy-01-3', '✦', 'Reflection or rumination?', 'Notice which is happening; set a stopping point', 'rumination overthinking overthink worry thoughts'],
+  ['uy-07-1', '◯', 'My calm plan', 'A plan for hard moments', 'calm plan anger reactive explode stress'],
+];
+// Everyday words people type → words used in the app.
+const SRCH_SYN = {
+  anxiety: 'anxious', anxious: 'calm', worry: 'anxious', worried: 'anxious', nervous: 'anxious', panic: 'pause', stress: 'stressed', stressed: 'calm', overwhelmed: 'calm',
+  angry: 'anger', anger: 'calm', mad: 'anger', temper: 'anger', cross: 'anger',
+  tired: 'sleep', insomnia: 'sleep', bed: 'sleep', bedtime: 'sleep', rest: 'sleep', sleeping: 'sleep',
+  kcal: 'calories', calorie: 'calories', cals: 'calories', macros: 'protein', diet: 'food', eat: 'food', eating: 'food', meal: 'food', meals: 'food', nutrition: 'food', weight: 'calories', fat: 'calories',
+  exercise: 'movement', gym: 'movement', walk: 'movement', walking: 'movement', steps: 'movement', workout: 'movement',
+  phone: 'screen', scrolling: 'screen', social: 'screen',
+  sad: 'feelings', down: 'feelings', low: 'feelings', mood: 'feelings', emotion: 'feelings', emotions: 'feelings',
+  no: 'boundaries', boundary: 'boundaries', relationship: 'relationships', partner: 'relationships', friends: 'relationships',
+  values: 'matters', confidence: 'compassion', critic: 'compassion', kind: 'compassion',
+  calculator: 'calculator', calculate: 'calculator', work: 'calculator',
+};
+let srchIdx = null, srchQ = '';
+function srchBuild() {
+  const out = [];
+  const add = (href, ic, t, s, kw, type, w) => out.push({ href: '#' + href, ic, t, s, type, w, tl: t.toLowerCase(), hay: (t + ' ' + s + ' ' + kw).toLowerCase() });
+  SRCH_SCREENS.forEach(([h, i, t, s, k]) => add(h, i, t, s, k, 'Screen', 3));
+  SRCH_TOOLS.forEach(([h, i, t, s, k]) => add(h, i, t, s, k, 'Tool', 2.5));
+  for (const j of ['ew', 'uy']) for (const c of JOURNEYS[j].list) {
+    let lock = '';
+    try { lock = chLocked(j, c.n) ? ' · 🔒 free preview' : ''; } catch (e) {}
+    add(rid(j, c.n), c.glyph, c.title, JOURNEYS[j].title + lock, [c.consider, ...(c.intro || []), c.insight].join(' '), 'Chapter', 2);
+    try {
+      pdeck(j, c).forEach((st, k) => { const tt = st && st.title; if (tt && typeof tt === 'string' && tt.length > 3) add(rid(j, c.n, k + 1), '·', tt, 'In ' + c.title, '', 'Page', 1); });
+    } catch (e) {}
+  }
+  FIND.forEach(([q, d]) => add(d.to, '🧭', q, 'Do it · ' + d.label, '', 'Question', 1.5));
+  return out;
+}
+function srchRun(q) {
+  const words = String(q || '').toLowerCase().replace(/[^a-z0-9&' ]+/g, ' ').split(/\s+/).filter((w) => w.length > 1 && !['a', 'an', 'the', 'my', 'me', 'i', 'to', 'of', 'how', 'do', 'and', 'for', 'is', 'should', 'much', 'many', 'can', 'what', 'with', 'in', 'on', 'it'].includes(w));
+  if (!words.length) return [];
+  if (!srchIdx) srchIdx = srchBuild();
+  const has = (hay, w) => new RegExp('(^|[^a-z])' + w.replace(/[^a-z0-9]/g, '')).test(hay);
+  const seen = new Set(), res = [];
+  for (const it of srchIdx) {
+    let score = 0, ok = true;
+    for (const w of words) {
+      const syn = SRCH_SYN[w];
+      if (has(it.tl, w)) score += 3; else if (has(it.hay, w)) score += 1;
+      else if (syn && has(it.tl, syn)) score += 2; else if (syn && has(it.hay, syn)) score += 0.8;
+      else { ok = false; break; }
+    }
+    if (!ok) continue;
+    const key = it.t.toLowerCase();
+    if (seen.has(key)) continue; seen.add(key);
+    res.push({ ...it, score: score * it.w });
+  }
+  return res.sort((a, b) => b.score - a.score).slice(0, 12);
+}
+function srchResultsHtml(q, emptyHelp) {
+  if (!String(q || '').trim()) return emptyHelp ? `<div class="srch-sugg"><span>Try:</span>${['calories', 'protein', 'sleep', 'anxious', 'anger', 'boundaries', 'feelings', 'reminders'].map((w) => `<button type="button" data-srch-try="${w}">${w}</button>`).join('')}</div>` : '';
+  const r = srchRun(q);
+  if (!r.length) return `<p class="srch-none">Nothing found for “${esc(q)}”. Try a simpler word, like <b>sleep</b>, <b>food</b> or <b>anger</b> — or <a href="#find">browse the questions</a>.</p>`;
+  return `<div class="srch-list">${r.map((it) => `<a class="srch-item" href="${it.href}"><span class="ic" aria-hidden="true">${it.ic}</span><span><b>${esc(it.t)}</b><small>${esc(it.s)}</small></span><em>${it.type}</em></a>`).join('')}</div>`;
+}
+function searchBox(big) {
+  return `<div class="srch ${big ? 'big' : ''}" role="search"><span class="srch-ic" aria-hidden="true">🔍</span><input type="search" id="srch-q" placeholder="Search — e.g. calories, sleep, anger" autocomplete="off" enterkeyhint="search" aria-label="Search the app" value="${esc(srchQ)}"><button type="button" class="srch-x" aria-label="Clear search" ${srchQ ? '' : 'hidden'}>×</button></div><div id="srch-res" aria-live="polite">${srchResultsHtml(srchQ, big)}</div>`;
+}
+function bindSearch(app, big) {
+  const inp = $('#srch-q', app); if (!inp) return;
+  const out = $('#srch-res', app), x = $('.srch-x', app);
+  const upd = () => { srchQ = inp.value; out.innerHTML = srchResultsHtml(srchQ, big); x.hidden = !srchQ; };
+  inp.addEventListener('input', upd);
+  inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const a = $('.srch-item', out); if (a) location.hash = a.getAttribute('href'); } });
+  x.addEventListener('click', () => { inp.value = ''; upd(); inp.focus(); });
+  out.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-srch-try]'); if (t) { inp.value = t.dataset.srchTry; upd(); return; }
+    if (e.target.closest('.srch-item')) srchQ = '';
+  });
+  if (big && route() === 'find') setTimeout(() => { try { inp.focus({ preventScroll: true }); } catch (e) {} }, 60);
+}
+
+// ---------------- Calorie & protein calculator ----------------
+let calcS = { sex: '', age: '', h: '', ft: '', inch: '', w: '', st: '', lb: '', hu: 'cm', wu: 'kg', act: '' };
+const calcNum = (v) => { const n = parseFloat(String(v).replace(',', '.')); return Number.isFinite(n) ? n : null; };
+function calcHeight() { return calcS.hu === 'cm' ? calcNum(calcS.h) : (calcNum(calcS.ft) === null ? null : (calcNum(calcS.ft) * 12 + (calcNum(calcS.inch) || 0)) * 2.54); }
+function calcWeight() { return calcS.wu === 'kg' ? calcNum(calcS.w) : (calcNum(calcS.st) === null && calcNum(calcS.lb) === null ? null : ((calcNum(calcS.st) || 0) * 14 + (calcNum(calcS.lb) || 0)) / 2.2046); }
+function calcResult() {
+  const age = calcNum(calcS.age), height = calcHeight(), weight = calcWeight();
+  if (!calcS.sex || age === null || !height || !weight || !calcS.act) return { wait: true };
+  if (age < 18) return { msg: 'These adult formulas aren’t used for anyone under 18. For a child or teenager, ask a GP or a dietitian.' };
+  const c = calorieMath({ weight: Math.round(weight * 10) / 10, height: Math.round(height * 10) / 10, age, equation: calcS.sex, factor: calcS.act });
+  if (!c) return { msg: 'Please check the numbers — age 18–110, height 100–250 cm, weight 20–400 kg.' };
+  if (c.maintenance < 1000) return { msg: 'The estimate falls outside this calculator’s limits. Please ask a dietitian for an individual plan.' };
+  const pw = c.bmi >= 30 ? 25 * (height / 100) ** 2 : weight, older = age >= 65;
+  return { c, weight, height, age, older, bmi: c.bmi, pLow: Math.round(1.2 * pw), pHigh: Math.round((older ? 1.2 : 1.6) * pw), adjusted: c.bmi >= 30 };
+}
+function calcSummaryText(R) {
+  const L = [`Calorie & protein estimate (Well Mind)`, `To keep weight steady: about ${fmt(R.c.maintenance)} kcal a day`];
+  if (R.bmi >= 18.5) L.push(`To lose weight gradually: about ${fmt(R.c.deficit)} kcal a day`);
+  L.push(`To gain slowly (with strength training): about ${fmt(R.c.surplus5)} kcal a day`);
+  L.push(R.older ? `Protein: about ${R.pLow} g a day` : `Protein: about ${R.pLow} g a day (up to ${R.pHigh} g when losing weight or building muscle)`);
+  L.push('Estimates only — not medical advice. www.wellmind.ie/app');
+  return L.join('\n');
+}
+function calcOutHtml() {
+  const R = calcResult();
+  if (R.wait) return `<div class="calc-wait">Fill in all five boxes above and the answer appears here.</div>`;
+  if (R.msg) return `<div class="note" style="margin-top:0">${R.msg}</div>`;
+  const row = (lab, kcal, sub, main) => `<div class="calc-row ${main ? 'main' : ''}"><span><b>${lab}</b><small>${sub}</small></span><strong>${fmt(kcal)}<small> kcal</small></strong></div>`;
+  return `<h3 class="ph" style="margin-top:0">Calories a day</h3>
+  <div class="calc-rows">${row('Keep weight steady', R.c.maintenance, 'Maintenance', true)}${R.bmi >= 18.5 ? row('Lose weight gradually', R.c.deficit, 'About 15% below maintenance') : `<div class="note">Weight is low for height, so a calorie deficit is not suggested.</div>`}${row('Gain slowly', R.c.surplus5, 'About 5% above, with strength training')}</div>
+  <h3 class="ph">Protein a day</h3>
+  <div class="calc-rows"><div class="calc-row main"><span><b>${R.older ? 'Everyday amount' : 'Everyday amount'}</b><small>1.2 g per kg${R.adjusted ? ' of a healthy reference weight' : ' of body weight'}</small></span><strong>${R.pLow}<small> g</small></strong></div>${R.older ? '' : `<div class="calc-row"><span><b>Losing weight or building muscle</b><small>1.6 g per kg${R.adjusted ? ' of a healthy reference weight' : ''}</small></span><strong>${R.pHigh}<small> g</small></strong></div>`}</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button type="button" class="btn small" data-calc-copy>Copy to send</button><button type="button" class="btn small ghost calc-clear" data-calc-clear>Start again</button></div>
+  <details class="calc-how"><summary>How this is worked out</summary><p>Resting energy uses the Mifflin-St Jeor equation (${calcS.sex === 'female' ? '10 × kg + 6.25 × cm − 5 × age − 161' : '10 × kg + 6.25 × cm − 5 × age + 5'} = <b>${fmt(Math.round(R.c.rmr))} kcal</b>), then × ${calcS.act} for daily activity = <b>${fmt(Math.round(R.c.total))} kcal</b>, rounded to the nearest 50.${R.adjusted ? ' Because BMI is 30 or above, protein is based on the weight at a BMI of 25.' : ''}${R.older ? ' Age 65+: 1.2 g/kg.' : ''} BMI ${R.bmi.toFixed(1)}.</p></details>`;
+}
+function calcView() {
+  const sel = (k, opts) => `<select id="calc-${k}" data-calc="${k}">${opts.map(([v, l]) => `<option value="${v}" ${String(calcS[k]) === String(v) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+  const inp = (k, unit, ph, max, step = 1) => `<div class="input-unit"><input type="number" inputmode="decimal" id="calc-${k}" data-calc="${k}" min="0" max="${max}" step="${step}" placeholder="${ph}" value="${esc(calcS[k])}"><span>${unit}</span></div>`;
+  const heightF = calcS.hu === 'cm' ? inp('h', 'cm', 'e.g. 168', 250, 0.1) : `<div class="grid2 tight">${inp('ft', 'ft', '5', 8)}${inp('inch', 'in', '7', 11, 0.5)}</div>`;
+  const weightF = calcS.wu === 'kg' ? inp('w', 'kg', 'e.g. 72', 400, 0.1) : `<div class="grid2 tight">${inp('st', 'st', '11', 60)}${inp('lb', 'lb', '4', 13, 0.5)}</div>`;
+  return page('tools', `${hero('For you or a friend', 'Calorie &amp; protein <em>calculator</em>', 'A quick estimate of how much someone needs each day. Nothing here is saved.')}
+  <article class="cardx calc" style="--c:#b6f08f">
+    <div class="field"><label for="calc-sex">Body</label>${sel('sex', [['', 'Choose…'], ['female', 'Female'], ['male', 'Male']])}<span class="hint" style="margin-top:6px">The formula has a female and a male version.</span></div>
+    <div class="field"><label for="calc-age">Age</label>${inp('age', 'years', 'e.g. 40', 110)}</div>
+    <div class="field"><label for="calc-${calcS.hu === 'cm' ? 'h' : 'ft'}">Height <button type="button" class="calc-unit" data-calc-unit="hu">${calcS.hu === 'cm' ? 'Use feet & inches' : 'Use cm'}</button></label>${heightF}</div>
+    <div class="field"><label for="calc-${calcS.wu === 'kg' ? 'w' : 'st'}">Weight <button type="button" class="calc-unit" data-calc-unit="wu">${calcS.wu === 'kg' ? 'Use stone & pounds' : 'Use kg'}</button></label>${weightF}</div>
+    <div class="field"><label for="calc-act">Usual activity</label>${sel('act', ACTIVITY_LEVELS)}</div>
+    <div id="calc-out" class="calc-out" aria-live="polite">${calcOutHtml()}</div>
+    <p class="small" style="color:#6b7a73;margin:16px 0 0">Estimates to guide, not exact needs. Not for pregnancy or breastfeeding, under-18s, or anyone on a medical or special diet — ask a GP or dietitian.</p>
+  </article>
+  <div class="glass" style="margin-top:16px"><p style="margin:0">Tracking your own food? <a href="#profile">Set your own targets</a> and add each day’s totals in <a href="#food">Food totals</a>.</p></div>`);
+}
+function bindCalc(app) {
+  const box = $('.calc', app); if (!box) return;
+  const out = $('#calc-out', app);
+  const upd = () => { out.innerHTML = calcOutHtml(); };
+  box.addEventListener('input', (e) => { const k = e.target.dataset?.calc; if (!k) return; calcS[k] = e.target.value.slice(0, 8); upd(); });
+  box.addEventListener('change', (e) => { const k = e.target.dataset?.calc; if (!k) return; calcS[k] = e.target.value; upd(); });
+  box.addEventListener('click', async (e) => {
+    const u = e.target.closest('[data-calc-unit]');
+    if (u) { e.preventDefault(); const k = u.dataset.calcUnit; if (k === 'hu') { const h = calcHeight(); calcS.hu = calcS.hu === 'cm' ? 'ft' : 'cm'; if (h) { if (calcS.hu === 'cm') calcS.h = String(Math.round(h)); else { const ti = h / 2.54; calcS.ft = String(Math.floor(ti / 12)); calcS.inch = String(Math.round(ti % 12)); if (calcS.inch === '12') { calcS.ft = String(+calcS.ft + 1); calcS.inch = '0'; } } } } else { const w = calcWeight(); calcS.wu = calcS.wu === 'kg' ? 'st' : 'kg'; if (w) { if (calcS.wu === 'kg') calcS.w = String(Math.round(w * 10) / 10); else { const lb = w * 2.2046; calcS.st = String(Math.floor(lb / 14)); calcS.lb = String(Math.round(lb % 14)); if (calcS.lb === '14') { calcS.st = String(+calcS.st + 1); calcS.lb = '0'; } } } } rerender(); return; }
+    if (e.target.closest('[data-calc-clear]')) { calcS = { ...calcS, sex: '', age: '', h: '', ft: '', inch: '', w: '', st: '', lb: '', act: '' }; rerender(); return; }
+    if (e.target.closest('[data-calc-copy]')) { const R = calcResult(); if (!R.c) return; const txt = calcSummaryText(R); try { await navigator.clipboard.writeText(txt); toast('Copied — paste it into a message.'); } catch (err) { try { if (navigator.share) await navigator.share({ text: txt }); } catch (e2) {} } }
+  });
+}
+function extrasAfterRender(app, r) {
+  if (r === 'calc') bindCalc(app);
+  if ($('#srch-q', app)) bindSearch(app, r === 'find');
+}
+
 // ---- Update banner ----
 // Each release: change APP_VERSION here AND "version" in app/version.json to the same new value.
 // Optional "note" in version.json is shown under the headline (e.g. "New: morning & evening reminders").
-const APP_VERSION = '2026-11-27a';
+const APP_VERSION = '2026-12-06a';
 (function () {
   try { const u = new URL(location.href); if (u.searchParams.has('u')) { u.searchParams.delete('u'); history.replaceState(null, '', u.pathname + u.search + u.hash); } } catch (e) {}
   let shownFor = '';
