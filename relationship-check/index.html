@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The relationship check | Well Mind</title>
+  <title>Healthy or harmful? The relationship check | Well Mind</title>
   <link rel="canonical" href="https://www.wellmind.ie/relationship-check/">
-  <meta property="og:type" content="website"><meta property="og:site_name" content="Well Mind"><meta property="og:url" content="https://www.wellmind.ie/relationship-check/"><meta property="og:title" content="The relationship check | Well Mind"><meta property="og:description" content="A free, private check for adults living with a partner in Ireland: how you are treated, how you treat your partner, and where to get help."><meta property="og:image" content="https://www.wellmind.ie/assets/og-wellmind.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Well Mind"><meta property="og:url" content="https://www.wellmind.ie/relationship-check/"><meta property="og:title" content="Healthy or harmful? The relationship check | Well Mind"><meta property="og:description" content="A free, private check for adults living with a partner in Ireland: how you are treated, how you treat your partner, and where to get help."><meta property="og:image" content="https://www.wellmind.ie/assets/og-wellmind.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="A free, private check for adults living with a partner in Ireland: how you are treated, how you treat your partner, and where to get help.">
 <meta name="robots" content="index,follow">
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/expressive.css"><link rel="stylesheet" href="/theme.css">
@@ -47,8 +47,8 @@
 </header>
 <main id="main">
 <section class="pc-intro">
-<p class="eyebrow">WELL MIND · RELATIONSHIPS</p>
-<h1>The relationship <em>check</em></h1>
+<p class="eyebrow">WELL MIND · THE RELATIONSHIP CHECK</p>
+<h1>Healthy or <em>harmful?</em></h1>
 <p>Every relationship has rows. This check helps you see whether yours is healthy, and what to do if it isn't. It looks both ways: how you're treated, and how you treat your partner.</p>
 <p class="upd">Created by Well Mind</p>
 <p class="upd">Private: nothing is saved or sent. Tap <strong>Quick exit</strong> (bottom right) to leave fast. If you are in danger right now, call 112 or 999.</p>
@@ -58,7 +58,7 @@
   <section>
     <div class="lamps" aria-hidden="true"><span class="lamp l0"></span><span class="lamp l1"></span><span class="lamp l2"></span><span class="lamp l3"></span></div>
     <h2 style="font-size:clamp(28px,4.5vw,40px)">Start the check</h2>
-    <p>For adults living with a partner, whether married or not. Twelve quick questions in two parts: <strong>how you're treated</strong> and <strong>how you treat your partner</strong>. Answer about the last few months, most of the time.</p>
+    <p>For adults living with a partner, whether married or not. Fifteen quick questions in three parts: <strong>how you're treated</strong>, <strong>how you treat your partner</strong>, and <strong>you both</strong>. Answer about the last few months, most of the time.</p>
     <ul class="legend">
       <li><span class="lamp l0"></span><span><strong>Good.</strong> Healthy.</span></li>
       <li><span class="lamp l1"></span><span><strong>Okay.</strong> Worth keeping an eye on.</span></li>
@@ -96,6 +96,9 @@ const Q=[
  {sec:"me",q:"Does your partner pressure you into sex or sexual things: sulking, guilt-tripping, going on until you give in, or making you feel you owe them?",press:1,
   o:[["No",0],["Sometimes",2],["Often: I usually give in to avoid trouble",2]],
   tip:"Giving in because you feel worn down, guilty or afraid of how they'll react isn't the same as wanting to. See 'Pressure and saying no' in your results."},
+ {sec:"me",q:"After a row, does your partner give you the silent treatment: ignoring you for hours or days until you give in or apologise?",
+  o:[["No: if they need space, they take a short break and then we talk",0],["Sometimes it goes on longer than it should",1],["Yes, often. It feels like a punishment",2]],
+  tip:"Taking a short break to calm down, or going quiet to keep yourself safe, is healthy. Ignoring someone for days to punish them or get your way is emotional abuse."},
  {sec:"me",q:"If there are children at home, do they see or hear the rows?",kids:1,
   o:[["There are no children at home, or they don't",0],["Sometimes they hear arguments",1],["Often they see or hear shouting, threats or violence",2]],
   tip:"Living with abuse between adults harms children even when they aren't the target. The parenting check has more on this."},
@@ -113,15 +116,21 @@ const Q=[
  {sec:"them",q:"Do you put your partner down or call them names?",
   o:[["No",0],["Sometimes, in a row",1],["Often",2]],
   tip:"Words leave marks too."},
+ {sec:"them",q:"When you're upset with your partner, do you go silent?",
+  o:[["I take a short break, then come back and talk",0],["Sometimes I stay silent longer than I should",1],["Yes: I ignore them until they give in or apologise",2]],
+  tip:"Say \"I need some space, I'll come back to this tonight\", and then come back. That's healthy. Silence used to punish isn't."},
  {sec:"them",q:"After a row, do you take responsibility for your part?",
   o:[["Yes: I apologise and change what I do",0],["Sometimes",1],["No: it's usually their fault",2]],
   tip:"If you believe it's always the other person's fault, nothing can change."},
  {sec:"them",q:"When things go wrong, are drink or drugs involved?",drink:1,
   o:[["No",0],["Sometimes",1],["Usually",2]],
-  tip:"Drink and drugs don't cause abuse, but they make it more likely and more dangerous. The HSE Drugs and Alcohol Helpline is 1800 459 459."}
+  tip:"Drink and drugs don't cause abuse, but they make it more likely and more dangerous. The HSE Drugs and Alcohol Helpline is 1800 459 459."},
+ {sec:"us",q:"How are things with sex and intimacy between you?",intim:1,
+  o:[["Good: we both want it, and we can say yes, no or not now",0],["It's dropped off, but we can talk about it",1],["We can't talk about it, or one of us goes along with it without really wanting to",2],["One of us uses sex, or holding it back, to punish or control the other",2]],
+  tip:"Healthy intimacy means both people want it and can talk about it. See 'Healthy intimacy' in your results."}
 ];
 const LBL=["Good","Okay","Change this","Act now"];
-const SECN={me:"Part 1 of 2 · How you're treated",them:"Part 2 of 2 · How you treat your partner"};
+const SECN={me:"Part 1 of 3 · How you're treated",them:"Part 2 of 3 · How you treat your partner",us:"Part 3 of 3 · You both"};
 const app=document.getElementById('app');
 let i=0,ans=[];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -129,7 +138,7 @@ const top=()=>document.getElementById('pc').scrollIntoView({block:'start'});
 function ask(){
   const q=Q[i];
   app.innerHTML=`<span class="sec">${esc(SECN[q.sec])}</span>
-  <div class="top"><span class="area">${q.sec==='me'?"How you're treated":"How you treat your partner"}</span><span class="small">${i+1} of ${Q.length}</span></div>
+  <div class="top"><span class="area">${{me:"How you're treated",them:"How you treat your partner",us:"You both"}[q.sec]}</span><span class="small">${i+1} of ${Q.length}</span></div>
   <div class="bar"><i style="width:${(i/Q.length)*100}%"></i></div>
   <p class="qtext" id="qt">${esc(q.q)}</p>
   <div role="group" aria-labelledby="qt">${q.o.map((o,k)=>`<button class="opt${ans[i]===k?' on':''}" data-k="${k}">${esc(o[0])}</button>`).join('')}</div>
@@ -145,6 +154,7 @@ function result(){
   const fire=idx.filter(k=>L[k]===3),stops=fire.filter(k=>Q[k].kind==='stop'),safes=fire.filter(k=>Q[k].kind!=='stop');
   const harmed=idx.some(k=>Q[k].sec==='me'&&!Q[k].kids&&L[k]>=2);
   const harming=idx.some(k=>Q[k].sec==='them'&&!Q[k].drink&&L[k]>=2);
+  const intim=idx.some(k=>Q[k].intim&&L[k]>=1);
   const kids=idx.some(k=>Q[k].kids&&L[k]>=2), drink=idx.some(k=>Q[k].drink&&L[k]>=1), press=idx.some(k=>Q[k].press&&L[k]>=2);
   const V=[["Your relationship looks healthy","Keep looking after it: time together, and talking things through when you're calm."],
     ["Mostly healthy, with things to watch","Small changes now stop small problems growing."],
@@ -166,9 +176,15 @@ function result(){
   if(press) notes.push(["Pressure and saying no",`<p>Pressure isn't the same as force, but it still isn't okay. Sex should only happen when you both freely want it, whatever your relationship, however long you've been together.</p>
     <ul><li><strong>Pick a calm moment</strong>, not in the bedroom or in the middle of a row.</li>
     <li><strong>Say it plainly:</strong> "When I say no, I need that to be okay, without sulking, guilt or a row."</li>
+    <li><strong>No means no, the first time.</strong> It's okay to ask, or to make a move. It's also okay to say no. What matters is what happens after that first no: it should be accepted, with no sulking, pushing or asking again and again.</li>
     <li><strong>You don't owe anyone sex</strong>, for any reason.</li>
     <li><strong>Watch what happens next.</strong> A partner who respects you will accept no. If saying no leads to anger, punishment or the silent treatment, that's controlling behaviour. Women's Aid (1800 341 900) and Men's Aid (01 554 3811) can help.</li>
     <li>If you both want to work on it and there's no fear or violence, couples counselling can help.</li></ul>`]);
+  if(intim) notes.push(["Healthy intimacy",`<p>Healthy intimacy is something you can both talk about. Both of you want it, and either of you can say yes, no or not now, and be heard.</p>
+    <ul><li><strong>Saying no is always okay</strong>, at any time, and it isn't abuse. Using sex, or holding back affection, to punish or control a partner is not okay.</li>
+    <li><strong>"Just get on with it" isn't a real yes.</strong> If your partner seems switched off, silent or distant, stop and talk. Going ahead when someone isn't really there with you can harm them, and it can harm you too.</li>
+    <li><strong>When one person pulls away, there's usually a reason:</strong> stress, low mood, pain, tiredness, hormones, medication, resentment, or something from the past. Talk about it outside the bedroom, without blame.</li>
+    <li>Your GP is a good first step, as is a couples or sex therapist. This is common and treatable.</li></ul>`]);
   if(kids) notes.push(["The children",`<p>Children who live with abuse between adults are harmed by it, even if they're never hit, and even when the adults think they're asleep. Keeping them safe comes first. The <a href="/parenting-check/">parenting check</a> can help, and Women's Aid and Men's Aid support parents too.</p>`]);
   const honest=harming||stops.length?`<section class="honest"><h2>The honest bit</h2><ul>
     <li>Hitting, pushing, choking or threatening a partner is assault.</li>
