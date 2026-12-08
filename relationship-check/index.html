@@ -58,7 +58,7 @@
   <section>
     <div class="lamps" aria-hidden="true"><span class="lamp l0"></span><span class="lamp l1"></span><span class="lamp l2"></span><span class="lamp l3"></span></div>
     <h2 style="font-size:clamp(28px,4.5vw,40px)">Start the check</h2>
-    <p>For adults living with a partner, whether married or not. Eleven quick questions in two parts: <strong>how you're treated</strong> and <strong>how you treat your partner</strong>. Answer about the last few months, most of the time.</p>
+    <p>For adults living with a partner, whether married or not. Twelve quick questions in two parts: <strong>how you're treated</strong> and <strong>how you treat your partner</strong>. Answer about the last few months, most of the time.</p>
     <ul class="legend">
       <li><span class="lamp l0"></span><span><strong>Good.</strong> Healthy.</span></li>
       <li><span class="lamp l1"></span><span><strong>Okay.</strong> Worth keeping an eye on.</span></li>
@@ -89,11 +89,14 @@ const Q=[
  {sec:"me",q:"Do they put you down, humiliate you, or make you doubt your own memory or judgement?",
   o:[["No",0],["Now and then, in the heat of a row",1],["Regularly",2]],
   tip:"Constant put-downs wear away your confidence. That is often how control starts."},
- {sec:"me",q:"Has your partner ever pressured or forced you into anything sexual you didn't want?",kind:"safe",
-  o:[["No",0],["Yes, or I'm not sure",3]],
-  tip:"Being in a relationship never means you have to agree to sex.",
-  now:"This is not your fault, and being in a relationship doesn't change that. The Rape Crisis Centre helpline (1800 77 8888) is free and open day and night. Women's Aid (1800 341 900) and Men's Aid (01 554 3811) can help too."},
- {sec:"me",q:"If there are children at home, do they see or hear the rows?",
+ {sec:"me",q:"Has your partner ever done something sexual to you after you said no, while you were asleep or too drunk to agree, or by using force or threats?",kind:"safe",
+  o:[["No",0],["I'm not sure if what happened counts",2],["Yes",3]],
+  tip:"Consent means freely and voluntarily agreeing. Someone who is asleep, passed out or very drunk can't agree. If you're unsure about something that happened, the Rape Crisis Centre helpline (1800 77 8888, any time) can help you talk it through.",
+  now:"What happened is not your fault, and being in a relationship doesn't change that. Sex without consent is a crime in Ireland, including between partners. The Rape Crisis Centre helpline (1800 77 8888) is free, confidential and open day and night. Women's Aid (1800 341 900) and Men's Aid (01 554 3811) can help too. If you're in danger, call 112 or 999."},
+ {sec:"me",q:"Does your partner pressure you into sex or sexual things: sulking, guilt-tripping, going on until you give in, or making you feel you owe them?",press:1,
+  o:[["No",0],["Sometimes",2],["Often: I usually give in to avoid trouble",2]],
+  tip:"Giving in because you feel worn down, guilty or afraid of how they'll react isn't the same as wanting to. See 'Pressure and saying no' in your results."},
+ {sec:"me",q:"If there are children at home, do they see or hear the rows?",kids:1,
   o:[["There are no children at home, or they don't",0],["Sometimes they hear arguments",1],["Often they see or hear shouting, threats or violence",2]],
   tip:"Living with abuse between adults harms children even when they aren't the target. The parenting check has more on this."},
 
@@ -113,7 +116,7 @@ const Q=[
  {sec:"them",q:"After a row, do you take responsibility for your part?",
   o:[["Yes: I apologise and change what I do",0],["Sometimes",1],["No: it's usually their fault",2]],
   tip:"If you believe it's always the other person's fault, nothing can change."},
- {sec:"them",q:"When things go wrong, are drink or drugs involved?",
+ {sec:"them",q:"When things go wrong, are drink or drugs involved?",drink:1,
   o:[["No",0],["Sometimes",1],["Usually",2]],
   tip:"Drink and drugs don't cause abuse, but they make it more likely and more dangerous. The HSE Drugs and Alcohol Helpline is 1800 459 459."}
 ];
@@ -140,9 +143,9 @@ function result(){
   const L=Q.map((q,k)=>q.o[ans[k]][1]),worst=Math.max(...L),n=[0,0,0,0];L.forEach(l=>n[l]++);
   const idx=Q.map((q,k)=>k);
   const fire=idx.filter(k=>L[k]===3),stops=fire.filter(k=>Q[k].kind==='stop'),safes=fire.filter(k=>Q[k].kind!=='stop');
-  const harmed=idx.some(k=>Q[k].sec==='me'&&k!==4&&L[k]>=2);
-  const harming=idx.some(k=>Q[k].sec==='them'&&k!==10&&L[k]>=2);
-  const kids=L[4]>=2, drink=L[10]>=1;
+  const harmed=idx.some(k=>Q[k].sec==='me'&&!Q[k].kids&&L[k]>=2);
+  const harming=idx.some(k=>Q[k].sec==='them'&&!Q[k].drink&&L[k]>=2);
+  const kids=idx.some(k=>Q[k].kids&&L[k]>=2), drink=idx.some(k=>Q[k].drink&&L[k]>=1), press=idx.some(k=>Q[k].press&&L[k]>=2);
   const V=[["Your relationship looks healthy","Keep looking after it: time together, and talking things through when you're calm."],
     ["Mostly healthy, with things to watch","Small changes now stop small problems growing."],
     ["Some things need to change","What you've answered is harming your relationship. The steps below are where to start."],
@@ -160,6 +163,12 @@ function result(){
     <div id="lock" class="locked" hidden><span class="lamp l3" aria-hidden="true"></span><h3>Your plan opens once you've committed to "Stop this today"</h3></div></div>`;
   const notes=[];
   if(harmed&&harming) notes.push(["When it goes both ways",`<p>Many couples say "we both do it". Sometimes that's true. Often, one person is the main source of fear, and the other is reacting or defending themselves.</p><p>Two honest questions help: <strong>Who is afraid of whom?</strong> And <strong>who changes what they say or do to keep the peace?</strong></p><p>Whatever the answer, each person is responsible for their own behaviour. Take the steps for your side, and get support for yourself.</p>`]);
+  if(press) notes.push(["Pressure and saying no",`<p>Pressure isn't the same as force, but it still isn't okay. Sex should only happen when you both freely want it, whatever your relationship, however long you've been together.</p>
+    <ul><li><strong>Pick a calm moment</strong>, not in the bedroom or in the middle of a row.</li>
+    <li><strong>Say it plainly:</strong> "When I say no, I need that to be okay, without sulking, guilt or a row."</li>
+    <li><strong>You don't owe anyone sex</strong>, for any reason.</li>
+    <li><strong>Watch what happens next.</strong> A partner who respects you will accept no. If saying no leads to anger, punishment or the silent treatment, that's controlling behaviour. Women's Aid (1800 341 900) and Men's Aid (01 554 3811) can help.</li>
+    <li>If you both want to work on it and there's no fear or violence, couples counselling can help.</li></ul>`]);
   if(kids) notes.push(["The children",`<p>Children who live with abuse between adults are harmed by it, even if they're never hit, and even when the adults think they're asleep. Keeping them safe comes first. The <a href="/parenting-check/">parenting check</a> can help, and Women's Aid and Men's Aid support parents too.</p>`]);
   const honest=harming||stops.length?`<section class="honest"><h2>The honest bit</h2><ul>
     <li>Hitting, pushing, choking or threatening a partner is assault.</li>
