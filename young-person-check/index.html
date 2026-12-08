@@ -232,6 +232,7 @@ function result(){
   notes.push(["The screen-time standard",screenStd()]);
   app.innerHTML=`<div class="verdict l${worst}"><h2>${V[worst][0]}</h2><p>${V[worst][1]}</p></div>
   <div class="counts">${LBL.map((t,k)=>n[k]?`<span class="count"><span class="lamp l${k}"></span>${n[k]} ${t}</span>`:'').join('')}</div>
+  ${(()=>{const ks=idx.slice().sort((x,y)=>L[y]-L[x]),bad=ks.filter(k=>L[k]>0),ok=ks.filter(k=>L[k]===0),row=k=>`<div class="row"><h3><span class="lamp l${L[k]}"></span>${esc(Q[k].q)}</h3><p class="small">You said: ${esc(Q[k].o[ans[k]][0])}</p>${L[k]?`<p>${esc(Q[k].tip)}</p>`:''}</div>`;return (bad.length?`<section class="came" style="margin:0 0 28px"><h2 style="margin:0 0 4px">What came up</h2><p class="small" style="margin:0 0 6px">Your answers that need attention, most important first.</p>${bad.map(row).join('')}</section>`:'')+(ok.length?`<details class="all" style="margin:0 0 28px"><summary>${bad.length?`See the ${ok.length} answer${ok.length>1?'s':''} that ${ok.length>1?'were':'was'} fine`:'See all your answers'}</summary>${ok.map(row).join('')}</details>`:'')})()}
   <div class="cols${fire.length?' two':''}">${alarmHTML}${planHTML}</div>
   ${giveBad||stops.length?`<section class="honest"><h2>The honest bit</h2>
    <p>We'd be letting you down if we didn't say this straight:</p>
@@ -241,9 +242,6 @@ function result(){
    <li>Your parents can ask you to leave, call the Gardaí, and apply to court for a safety or barring order against an adult son or daughter.</li>`}</ul>
    <p><strong>None of that has to happen.</strong> Most young people who get angry at home can turn it around once they have a plan and some support. Start with the steps on this page today.</p></section>`:''}
   <h2 style="margin-top:26px">Notes for you</h2>${notes.map(x=>`<details class="note"><summary>${esc(x[0])}</summary>${x[1]}</details>`).join('')}
-  <details class="all"><summary>See all your answers</summary>
-   ${idx.slice().sort((x,y)=>L[y]-L[x]).map(k=>`<div class="row"><h3><span class="lamp l${L[k]}"></span>${esc(Q[k].q)}</h3><p class="small">You said: ${esc(Q[k].o[ans[k]][0])}</p>${L[k]?`<p>${esc(Q[k].tip)}</p>`:''}</div>`).join('')}
-  </details>
   <div class="help"><strong>People who can help</strong>
    <ul><li>Childline (18 and under): 1800 66 66 66, any time, or chat at <a href="https://www.childline.ie/">childline.ie</a></li>
    <li>Text About It: text HELLO to 50808, free, any time, day or night</li>

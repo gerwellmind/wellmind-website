@@ -209,12 +209,10 @@ function result(){
     <p><strong>None of that has to happen.</strong> People who take responsibility and get help can change. Start with your plan today.</p></section>`:'';
   app.innerHTML=`<div class="verdict l${worst}"><h2>${V[worst][0]}</h2><p>${V[worst][1]}</p></div>
   <div class="counts">${LBL.map((t,k)=>n[k]?`<span class="count"><span class="lamp l${k}"></span>${n[k]} ${t}</span>`:'').join('')}</div>
+  ${(()=>{const ks=idx.slice().sort((x,y)=>L[y]-L[x]),bad=ks.filter(k=>L[k]>0),ok=ks.filter(k=>L[k]===0),row=k=>`<div class="row"><h3><span class="lamp l${L[k]}"></span>${esc(Q[k].q)}</h3><p class="small">You said: ${esc(Q[k].o[ans[k]][0])}</p>${L[k]?`<p>${esc(Q[k].tip)}</p>`:''}</div>`;return (bad.length?`<section class="came" style="margin:0 0 28px"><h2 style="margin:0 0 4px">What came up</h2><p class="small" style="margin:0 0 6px">Your answers that need attention, most important first.</p>${bad.map(row).join('')}</section>`:'')+(ok.length?`<details class="all" style="margin:0 0 28px"><summary>${bad.length?`See the ${ok.length} answer${ok.length>1?'s':''} that ${ok.length>1?'were':'was'} fine`:'See all your answers'}</summary>${ok.map(row).join('')}</details>`:'')})()}
   <div class="cols${fire.length?' two':''}">${alarm}${plan}</div>
   ${honest}
   ${notes.length?notes.map(x=>`<details class="note" open><summary>${esc(x[0])}</summary>${x[1]}</details>`).join(''):''}
-  <details class="all"><summary>See all your answers</summary>
-   ${idx.slice().sort((x,y)=>L[y]-L[x]).map(k=>`<div class="row"><h3><span class="lamp l${L[k]}"></span>${esc(Q[k].q)}</h3><p class="small">You said: ${esc(Q[k].o[ans[k]][0])}</p>${L[k]?`<p>${esc(Q[k].tip)}</p>`:''}</div>`).join('')}
-  </details>
   <div class="help"><strong>People who can help</strong><ul>
    <li>Women's Aid: 1800 341 900, free, any time</li>
    <li>Men's Aid: 01 554 3811, weekdays 9am to 5pm</li>

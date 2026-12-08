@@ -295,6 +295,7 @@ function result(){
 
   app.innerHTML=`<div class="verdict l${worst}"><h2>${V[worst][0]}</h2><p>${V[worst][1]}</p></div>
   <div class="counts">${LBL.map((t,k)=>n[k]?`<span class="count"><span class="lamp l${k}"></span>${n[k]} ${t}</span>`:'').join('')}</div>
+  ${(()=>{const ks=Q.map((q,k)=>k).sort((x,y)=>L[y]-L[x]),bad=ks.filter(k=>L[k]>0),ok=ks.filter(k=>L[k]===0),row=k=>`<div class="row"><h3><span class="lamp l${L[k]}"></span>${esc(Q[k].q)}</h3><p class="small">You said: ${esc(Q[k].o[ans[k]][0])}</p>${L[k]?`<p>${esc(Q[k].tip)}</p>`:''}</div>`;return (bad.length?`<section class="came" style="margin:0 0 28px"><h2 style="margin:0 0 4px">What came up</h2><p class="small" style="margin:0 0 6px">Your answers that need attention, most important first.</p>${bad.map(row).join('')}</section>`:'')+(ok.length?`<details class="all" style="margin:0 0 28px"><summary>${bad.length?`See the ${ok.length} answer${ok.length>1?'s':''} that ${ok.length>1?'were':'was'} fine`:'See all your answers'}</summary>${ok.map(row).join('')}</details>`:'')})()}
   <div class="cols${fire.length?' two':''}">${alarmHTML}${planHTML}</div>
   ${honest?`<section class="honest"><h2>The honest bit</h2>
    <p>Most of this page is about support. We'd be letting you down if we didn't also say this plainly${stops.length?', especially about the "Stop this today" items':''}:</p>
@@ -304,9 +305,6 @@ function result(){
    <li>Hitting a child is assault. Since 2015, "reasonable chastisement" is no longer a defence in Ireland.</li></ul>
    <p><strong>None of that has to happen.</strong> The national guidance says that, with support, most families can make the changes they need. Change starts with the steps on this page, today. If you'd like help before anyone else gets involved, you can ask for a Meitheal yourself (see below).</p></section>`:''}
   ${notes.length?`<h2 style="margin-top:26px">Notes for you</h2>${notes.map(x=>`<details class="note"><summary>${esc(x[0])}</summary>${x[1]}</details>`).join('')}`:''}
-  <details class="all"><summary>See all your answers and the detail behind them</summary>
-   ${Q.map((q,k)=>k).sort((x,y)=>L[y]-L[x]).map(k=>`<div class="row"><h3><span class="lamp l${L[k]}"></span>${esc(Q[k].q)}</h3><p class="small">You said: ${esc(Q[k].o[ans[k]][0])}</p>${L[k]?`<p>${esc(Q[k].tip)}</p>`:''}</div>`).join('')}
-  </details>
   <div class="help"><strong>If and when you want support</strong>
    <p class="small" style="margin:4px 0 0">You can follow every step on this page on your own. These are here when you're ready.</p>
    <ul><li><strong>Meitheal (Tusla family support):</strong> if your family needs help from more than one service, you can ask for a Meitheal yourself through your local Child and Family Support Network. It is voluntary and led by you, and one lead practitioner brings the right supports together. <a href="https://www.tusla.ie/services/family-community-support/prevention-partnership-and-family-support/i-am-a-parent/meitheal_2/">About Meitheal on tusla.ie</a></li>
