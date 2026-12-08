@@ -89,9 +89,9 @@ const Q=[
  {sec:"me",q:"Do they put you down, humiliate you, or make you doubt your own memory or judgement?",
   o:[["No",0],["Now and then, in the heat of a row",1],["Regularly",2]],
   tip:"Constant put-downs wear away your confidence. That is often how control starts."},
- {sec:"me",q:"Has your partner ever done something sexual to you after you said no?",kind:"safe",
-  o:[["No",0],["I'm not sure if what happened counts",2],["Yes",3]],
-  tip:"Consent means freely and voluntarily agreeing. It also counts if you couldn't say no: if you were asleep, passed out or very drunk, or scared because of force or threats. If you're unsure about something that happened, the Rape Crisis Centre helpline (1800 77 8888, any time) can help you talk it through.",
+ {sec:"me",q:"Has your partner ever done something sexual to you after you said no?",kind:"safe",cons:1,
+  o:[["No",0],["They started something, but stopped as soon as I said no or they realised I didn't want it",1],["I'm not sure if what happened counts",2],["Yes",3]],
+  tip:"Consent means freely and voluntarily agreeing. It also counts if you couldn't say no: if you were asleep, passed out or very drunk, or scared because of force or threats. If they stopped as soon as they realised, that's respect. If you're unsure about something that happened, the Rape Crisis Centre helpline (1800 77 8888, any time) can help you talk it through.",
   now:"What happened is not your fault, and being in a relationship doesn't change that. Sex without consent is a crime in Ireland, including between partners. The Rape Crisis Centre helpline (1800 77 8888) is free, confidential and open day and night. Women's Aid (1800 341 900) and Men's Aid (01 554 3811) can help too. If you're in danger, call 112 or 999."},
  {sec:"me",q:"Does your partner pressure you into sex or sexual things: sulking, guilt-tripping, going on until you give in, or making you feel you owe them?",press:1,
   o:[["No",0],["Sometimes",2],["Often: I usually give in to avoid trouble",2]],
@@ -156,6 +156,7 @@ function result(){
   const harming=idx.some(k=>Q[k].sec==='them'&&!Q[k].drink&&L[k]>=2);
   const intim=idx.some(k=>Q[k].intim&&L[k]>=1);
   const kids=idx.some(k=>Q[k].kids&&L[k]>=2), drink=idx.some(k=>Q[k].drink&&L[k]>=1), press=idx.some(k=>Q[k].press&&L[k]>=2);
+  const stopped=idx.some(k=>Q[k].cons&&L[k]===1);
   const V=[["Your relationship looks healthy","Keep looking after it: time together, and talking things through when you're calm."],
     ["Mostly healthy, with things to watch","Small changes now stop small problems growing."],
     ["Some things need to change","What you've answered is harming your relationship. The steps below are where to start."],
@@ -180,6 +181,12 @@ function result(){
     <li><strong>You don't owe anyone sex</strong>, for any reason.</li>
     <li><strong>Watch what happens next.</strong> A partner who respects you will accept no. If saying no leads to anger, punishment or the silent treatment, that's controlling behaviour. Women's Aid (1800 341 900) and Men's Aid (01 554 3811) can help.</li>
     <li>If you both want to work on it and there's no fear or violence, couples counselling can help.</li></ul>`]);
+  if(stopped||press||intim) notes.push(["Stopping counts",`<p>Getting it wrong sometimes happens. Someone makes a move, misreads the moment, and then stops. <strong>Stopping straight away is respect, and it counts.</strong> That's what should happen.</p>
+    <ul><li><strong>Both drunk, both stop:</strong> that's two people looking out for each other. Someone who is very drunk can't really agree, so stopping is the right call. Leave it until you're both sober.</li>
+    <li><strong>One of you was asleep:</strong> someone who is asleep can't agree to anything sexual, even with a long-term partner. If you started and stopped as soon as you realised, stopping was right. Next time, don't start. Wait until they're awake and want to.</li>
+    <li><strong>Words make it better.</strong> "Are you okay with this?" or "Not tonight, but I love you" takes the guesswork out, for both of you.</li>
+    <li><strong>Talk about it the next day</strong>, calmly. The person it happened to is allowed to feel uneasy and to say so, and to be listened to.</li>
+    <li><strong>If it keeps happening</strong>, it isn't a misunderstanding any more. See the supports below.</li></ul>`]);
   if(intim) notes.push(["Healthy intimacy",`<p>Healthy intimacy is something you can both talk about. Both of you want it, and either of you can say yes, no or not now, and be heard.</p>
     <ul><li><strong>Saying no is always okay</strong>, at any time, and it isn't abuse. Using sex, or holding back affection, to punish or control a partner is not okay.</li>
     <li><strong>"Just get on with it" isn't a real yes.</strong> If your partner seems switched off, silent or distant, stop and talk. Going ahead when someone isn't really there with you can harm them, and it can harm you too.</li>
