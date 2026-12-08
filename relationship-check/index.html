@@ -89,7 +89,7 @@ const Q=[
  {sec:"me",q:"Do they put you down, humiliate you, or make you doubt your own memory or judgement?",
   o:[["No",0],["Now and then, in the heat of a row",1],["Regularly",2]],
   tip:"Constant put-downs wear away your confidence. That is often how control starts."},
- {sec:"me",q:"Has your partner ever done something sexual to you after you said no?",kind:"safe",cons:1,
+ {sec:"me",q:"Has your partner ever done something sexual to you after you said no, or when you couldn't say no?",kind:"safe",cons:1,
   o:[["No",0],["They started something, but stopped as soon as I said no or they realised I didn't want it",1],["I'm not sure if what happened counts",2],["Yes",3]],
   tip:"Consent means freely and voluntarily agreeing. It also counts if you couldn't say no: if you were asleep, passed out or very drunk, or scared because of force or threats. If they stopped as soon as they realised, stopping was the right thing to do, but it still shouldn't have happened, and you're allowed to feel uneasy about it. If you're unsure about something that happened, the Rape Crisis Centre helpline (1800 77 8888, any time) can help you talk it through.",
   now:"What happened is not your fault, and being in a relationship doesn't change that. Sex without consent is a crime in Ireland, including between partners. The Rape Crisis Centre helpline (1800 77 8888) is free, confidential and open day and night. Women's Aid (1800 341 900) and Men's Aid (01 554 3811) can help too. If you're in danger, call 112 or 999."},
@@ -114,8 +114,8 @@ const Q=[
   o:[["No",0],["Sometimes, in a row",1],["Often",2]],
   tip:"Words leave marks too."},
  {sec:"them",q:"When your partner says no to sex or something sexual, what do you do?",kind:"stop",sexq:1,
-  o:[["I accept it and let it go",0],["Sometimes I sulk, go quiet, or keep asking",2],["I keep going, or push until they give in",3]],
-  tip:"No means no, the first time. Sulking, guilt or asking again and again is pressure. See 'When someone stops' in your results.",
+  o:[["I accept it and let it go",0],["I've started something when they weren't up for it, but stopped as soon as I realised",1],["Sometimes I sulk, go quiet, or keep asking",2],["I keep going, or push until they give in",3]],
+  tip:"No means no, the first time. Sulking, guilt or asking again and again is pressure. See 'When someone stops' in your results. Someone who is asleep or very drunk can't agree, so wait until they're awake, sober and want to.",
   now:"From today, no means stop, the first time, every time. Doing something sexual to your partner after they've said no, or while they're asleep or too drunk to agree, is sexual assault in Ireland, even in a relationship. Talk to your GP or a counsellor about getting help to change."},
  {sec:"them",q:"When you're upset with your partner, do you go silent?",
   o:[["I take a short break, then come back and talk",0],["Sometimes I stay silent longer than I should",1],["Yes: I ignore them until they give in or apologise",2]],
@@ -158,11 +158,12 @@ function result(){
   const fire=idx.filter(k=>L[k]===3),stops=fire.filter(k=>Q[k].kind==='stop'),safes=fire.filter(k=>Q[k].kind!=='stop');
   const harmed=idx.some(k=>Q[k].sec==='me'&&L[k]>=2);
   const harming=idx.some(k=>Q[k].sec==='them'&&!Q[k].drink&&L[k]>=2);
+  const sexHarm=idx.some(k=>(Q[k].cons||Q[k].press)&&L[k]>=2);
   const harmedSev=safes.length>0||idx.some(k=>Q[k].sec==='me'&&Q[k].sev&&L[k]>=2);
   const harmingSev=stops.length>0||idx.some(k=>Q[k].sec==='them'&&Q[k].sev&&L[k]>=2);
   const intim=idx.some(k=>Q[k].intim&&L[k]>=1);
   const kids=idx.some(k=>Q[k].kids&&L[k]>=2), drink=idx.some(k=>Q[k].drink&&L[k]>=1), press=idx.some(k=>Q[k].press&&L[k]>=2);
-  const stopped=idx.some(k=>(Q[k].cons&&L[k]===1)||(Q[k].sexq&&L[k]>=2));
+  const stopped=idx.some(k=>(Q[k].cons&&L[k]===1)||(Q[k].sexq&&L[k]>=1));
   const V=[["Your relationship looks healthy","Keep looking after it: time together, and talking things through when you're calm."],
     ["Mostly healthy, with things to watch","Small changes now stop small problems growing."],
     ["Some things need to change","Some of what you've described is harmful. The steps below are where to start."],
@@ -170,7 +171,7 @@ function result(){
   let step;
   if(harmedSev) step=["Make a safety plan","Whether you stay or go, plan for your safety now.",["Keep your phone charged, and save the numbers below, under a name only you'd recognise if you need to.","Agree a code word with someone you trust that means \"call the Gardaí\" or \"come and get me\".","Keep ID, bank cards, keys and any medication where you can grab them quickly.","Know which rooms you can get out of easily. Avoid the kitchen and bathroom in a row.","Talk to Women's Aid (1800 341 900) or Men's Aid (01 554 3811). They help with exactly this, including court orders that keep you safe."]];
   else if(idx.some(k=>Q[k].sec==='them'&&Q[k].sev&&L[k]>=2)) step=["The time-out rule","Starting today, before anything else.",["When you notice anger building (heart racing, clenched jaw, raised voice), say \"I need a break\" and leave the room.","Take at least 30 minutes. Walk, breathe, don't drink, don't drive, and don't replay the argument.","Come back and talk only when you're calm. If it starts again, take another break.","Tell your partner about this rule at a calm moment, so they know you're coming back.","Contact MOVE Ireland about the Choices programme. It's free, and it's for people who want to stop."]];
-  else if(harmed) step=["Say it, and get support","What's happening to you isn't okay, and you don't have to sort it out alone.",["Pick a calm moment, not in the middle of a row.","Say it plainly, about what happens: \"When you go silent for days, I feel punished. I need us to talk instead.\"","Watch what happens next. A partner who cares will listen. If things get worse, or you start to feel afraid, that's a sign of control.","Talk to someone you trust. Women's Aid (1800 341 900) and Men's Aid (01 554 3811) help with emotional abuse too, not just violence.","If there's no fear or violence, couples counselling can help you both."]];
+  else if(harmed) step=["Say it, and get support","What's happening to you isn't okay, and you don't have to sort it out alone.",["Pick a calm moment, not in the middle of a row.",(sexHarm?"Tell them clearly what needs to change: \"If I say no, I need you to stop and accept it, the first time.\"":"Say it plainly, about what happens: \"When you go silent for days, I feel punished. I need us to talk instead.\""),"Watch what happens next. A partner who cares will listen. If things get worse, or you start to feel afraid, that's a sign of control.","Talk to someone you trust. Women's Aid (1800 341 900) and Men's Aid (01 554 3811) help with emotional abuse too, not just violence.","If there's no fear or violence, couples counselling can help you both."]];
   else if(harming) step=["Change one thing this week","You've been honest about what you do. That's the first step.",["When you're upset, say \"I need some space, I'll come back to this tonight\", and then come back.","Accept a no the first time, with no sulking or asking again.","After a row, apologise for your part and say what you'll do differently.","Ask your partner how it feels from their side, and listen without defending yourself.","Your GP or a counsellor can help you understand what's behind it."]];
   else step=["Fifteen minutes a day, just the two of you","Phones away. Talk about something other than jobs, money or the children.",["Ask one real question each day: \"What was the best part of your day?\"","Agree to talk about disagreements at a calm time, not in the heat of the moment.","If the same row keeps coming back, couples counselling can help."]];
   const summary=Q.map((q,k)=>`${LBL[L[k]].toUpperCase()} - ${q.q} ${q.o[ans[k]][0]}`).join('\n');
