@@ -182,3 +182,7 @@ footer a{color:#f7e2ad}
 .footer-social a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1px solid #ecc97f66;color:#f6f0e3;transition:background .2s,color .2s}
 .footer-social a:hover,.footer-social a:focus-visible{background:#ecc97f;color:#0c1a17}
 @media(max-width:580px){.footer-social{width:100%}}
+/* slim app strip on the homepage */
+.app-strip{display:flex;align-items:center;justify-content:space-between;gap:18px 32px;flex-wrap:wrap;margin-top:8px;margin-bottom:8px;padding-top:22px;padding-bottom:22px;border-top:1px solid #e6dcc7;border-bottom:1px solid #e6dcc7}
+.app-strip .eyebrow{margin:0 0 4px}.app-strip p{margin:0}
+.app-strip-links{display:flex;gap:22px;flex-wrap:wrap}
