@@ -197,3 +197,10 @@ footer a{color:#f7e2ad}
 .tools-card:hover,.tools-card:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px rgba(22,48,42,.12)}
 .tools-more{margin-top:18px}
 @media (prefers-reduced-motion:reduce){.tools-card{transition:none}}
+/* skinny support-tools bar under the header (homepage) */
+.tools-bar{display:flex;align-items:center;justify-content:center;gap:6px 18px;padding:7px 16px;font-size:.86rem;background:#efe6d3;border-bottom:1px solid #e0d4bb;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.tools-bar::-webkit-scrollbar{display:none}
+.tools-bar .tb-label{color:#9a7a2c;font-weight:700;letter-spacing:.02em}
+.tools-bar a{color:#16302a;text-decoration:none;font-weight:600}
+.tools-bar a:hover,.tools-bar a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){.tools-bar{justify-content:flex-start}}
