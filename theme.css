@@ -186,3 +186,14 @@ footer a{color:#f7e2ad}
 .app-strip{display:flex;align-items:center;justify-content:space-between;gap:18px 32px;flex-wrap:wrap;margin-top:8px;margin-bottom:8px;padding-top:22px;padding-bottom:22px;border-top:1px solid #e6dcc7;border-bottom:1px solid #e6dcc7}
 .app-strip .eyebrow{margin:0 0 4px}.app-strip p{margin:0}
 .app-strip-links{display:flex;gap:22px;flex-wrap:wrap}
+/* homepage support tools */
+.tools-home .tools-head{max-width:640px}
+.tools-home h2{margin-bottom:12px}
+.tools-lamps{display:flex;gap:8px;margin:22px 0 14px}.tools-lamps i{display:block;width:14px;height:14px;border-radius:50%}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.tools-card{display:flex;flex-direction:column;gap:6px;background:#fffcf5;border:1px solid #e6dcc7;border-radius:16px;padding:20px 22px;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.tools-card b{font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.2}
+.tools-card span{color:var(--muted);font-size:.95rem}
+.tools-card:hover,.tools-card:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px rgba(22,48,42,.12)}
+.tools-more{margin-top:18px}
+@media (prefers-reduced-motion:reduce){.tools-card{transition:none}}
