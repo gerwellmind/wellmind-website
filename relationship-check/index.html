@@ -79,11 +79,11 @@
 document.getElementById('qx').addEventListener('click',e=>{e.preventDefault();try{location.replace('https://www.google.com/')}catch(_){location.href='https://www.google.com/'}});
 // sec: me = how I'm treated, them = how I treat my partner. kind: 'stop' locks the plan; 'safe' = get help now
 const Q=[
- {sec:"me",q:"Do you feel safe with your partner?",kind:"safe",
+ {sec:"me",q:"Do you feel safe with your partner?",kind:"safe",sev:1,
   o:[["Yes",0],["Mostly. We argue, but I'm not afraid of them",1],["I'm often on edge, walking on eggshells",2],["They have hit, pushed, choked or strangled me, or threatened to hurt or kill me",3]],
   tip:"Feeling afraid of a partner is a sign of abuse, even if they have never hit you.",
   now:"You don't deserve this, and it isn't your fault. If you're in danger, call 112 or 999. Women's Aid (1800 341 900, any time) and Men's Aid (01 554 3811, weekdays 9am to 5pm) can help you make a safety plan, whether you stay or leave. Choking or strangling is especially dangerous. Please tell someone today."},
- {sec:"me",q:"Does your partner control things like who you see, where you go, your phone or your money?",
+ {sec:"me",sev:1,q:"Does your partner control things like who you see, where you go, your phone or your money?",
   o:[["No",0],["Sometimes they're jealous, but we talk it through",1],["Yes, often: they check my phone, limit my friends, family or money, or track where I go",2]],
   tip:"Persistent controlling behaviour that seriously affects you is coercive control, a crime in Ireland since 2019."},
  {sec:"me",q:"Do they put you down, humiliate you, or make you doubt your own memory or judgement?",
@@ -99,23 +99,24 @@ const Q=[
  {sec:"me",q:"After a row, does your partner give you the silent treatment: ignoring you for hours or days until you give in or apologise?",
   o:[["No: if they need space, they take a short break and then we talk",0],["Sometimes it goes on longer than it should",1],["Yes, often. It feels like a punishment",2]],
   tip:"Taking a short break to calm down, or going quiet to keep yourself safe, is healthy. Ignoring someone for days to punish them or get your way is emotional abuse."},
- {sec:"me",q:"If there are children at home, do they see or hear the rows?",kids:1,
-  o:[["There are no children at home, or they don't",0],["Sometimes they hear arguments",1],["Often they see or hear shouting, threats or violence",2]],
-  tip:"Living with abuse between adults harms children even when they aren't the target. The parenting check has more on this."},
 
- {sec:"them",q:"When you get angry with your partner, what usually happens?",kind:"stop",
+ {sec:"them",q:"When you get angry with your partner, what usually happens?",kind:"stop",sev:1,
   o:[["I stay calm or take a break",0],["I raise my voice sometimes",1],["I often shout, swear, threaten or break things",2],["I have hit, pushed, grabbed, choked or physically hurt them",3]],
   tip:"Anger is a feeling. Violence and threats are choices.",
   now:"No physical violence, from today. When you feel it rising, say \"I need a break\" and leave the room or the house for at least 30 minutes. Don't drive angry, and don't drink. The Choices programme from MOVE Ireland helps people who want to stop."},
- {sec:"them",q:"Do you check, limit or control your partner: their phone, money, friends or where they go?",
+ {sec:"them",sev:1,q:"Do you check, limit or control your partner: their phone, money, friends or where they go?",
   o:[["No",0],["Sometimes I get jealous and act on it",1],["Yes, regularly",2]],
   tip:"Controlling a partner is abuse, and in Ireland coercive control is a crime."},
- {sec:"them",q:"Is your partner afraid of you, or careful around you?",
+ {sec:"them",sev:1,q:"Is your partner afraid of you, or careful around you?",
   o:[["No",0],["Sometimes, after a row",1],["Yes",2]],
   tip:"If your partner changes what they say or do to avoid upsetting you, that is fear, not respect."},
  {sec:"them",q:"Do you put your partner down or call them names?",
   o:[["No",0],["Sometimes, in a row",1],["Often",2]],
   tip:"Words leave marks too."},
+ {sec:"them",q:"When your partner says no to sex or something sexual, what do you do?",kind:"stop",sexq:1,
+  o:[["I accept it and let it go",0],["Sometimes I sulk, go quiet, or keep asking",2],["I keep going, or push until they give in",3]],
+  tip:"No means no, the first time. Sulking, guilt or asking again and again is pressure. See 'Stopping counts' in your results.",
+  now:"From today, no means stop, the first time, every time. Doing something sexual to your partner after they've said no, or while they're asleep or too drunk to agree, is sexual assault in Ireland, even in a relationship. Talk to your GP or a counsellor about getting help to change."},
  {sec:"them",q:"When you're upset with your partner, do you go silent?",
   o:[["I take a short break, then come back and talk",0],["Sometimes I stay silent longer than I should",1],["Yes: I ignore them until they give in or apologise",2]],
   tip:"Say \"I need some space, I'll come back to this tonight\", and then come back. That's healthy. Silence used to punish isn't."},
@@ -127,7 +128,10 @@ const Q=[
   tip:"Drink and drugs don't cause abuse, but they make it more likely and more dangerous. The HSE Drugs and Alcohol Helpline is 1800 459 459."},
  {sec:"us",q:"How are things with sex and intimacy between you?",intim:1,
   o:[["Good: we both want it, and we can say yes, no or not now",0],["It's dropped off, but we can talk about it",1],["We can't talk about it, or one of us goes along with it without really wanting to",2],["One of us uses sex, or holding it back, to punish or control the other",2]],
-  tip:"Healthy intimacy means both people want it and can talk about it. See 'Healthy intimacy' in your results."}
+  tip:"Healthy intimacy means both people want it and can talk about it. See 'Healthy intimacy' in your results."},
+ {sec:"us",q:"If there are children at home, do they see or hear the rows?",kids:1,
+  o:[["There are no children at home, or they don't",0],["Sometimes they hear arguments",1],["Often they see or hear shouting, threats or violence",2]],
+  tip:"Living with abuse between adults harms children even when they aren't the target. The parenting check has more on this."}
 ];
 const LBL=["Good","Okay","Change this","Act now"];
 const SECN={me:"Part 1 of 3 · How you're treated",them:"Part 2 of 3 · How you treat your partner",us:"Part 3 of 3 · You both"};
@@ -152,18 +156,22 @@ function result(){
   const L=Q.map((q,k)=>q.o[ans[k]][1]),worst=Math.max(...L),n=[0,0,0,0];L.forEach(l=>n[l]++);
   const idx=Q.map((q,k)=>k);
   const fire=idx.filter(k=>L[k]===3),stops=fire.filter(k=>Q[k].kind==='stop'),safes=fire.filter(k=>Q[k].kind!=='stop');
-  const harmed=idx.some(k=>Q[k].sec==='me'&&!Q[k].kids&&L[k]>=2);
+  const harmed=idx.some(k=>Q[k].sec==='me'&&L[k]>=2);
   const harming=idx.some(k=>Q[k].sec==='them'&&!Q[k].drink&&L[k]>=2);
+  const harmedSev=safes.length>0||idx.some(k=>Q[k].sec==='me'&&Q[k].sev&&L[k]>=2);
+  const harmingSev=stops.length>0||idx.some(k=>Q[k].sec==='them'&&Q[k].sev&&L[k]>=2);
   const intim=idx.some(k=>Q[k].intim&&L[k]>=1);
   const kids=idx.some(k=>Q[k].kids&&L[k]>=2), drink=idx.some(k=>Q[k].drink&&L[k]>=1), press=idx.some(k=>Q[k].press&&L[k]>=2);
-  const stopped=idx.some(k=>Q[k].cons&&L[k]===1);
+  const stopped=idx.some(k=>(Q[k].cons&&L[k]===1)||(Q[k].sexq&&L[k]>=2));
   const V=[["Your relationship looks healthy","Keep looking after it: time together, and talking things through when you're calm."],
     ["Mostly healthy, with things to watch","Small changes now stop small problems growing."],
-    ["Some things need to change","What you've answered is harming your relationship. The steps below are where to start."],
+    ["Some things need to change","Some of what you've described is harmful. The steps below are where to start."],
     ["Some things need action today","Deal with the 'Act now' part first."]];
   let step;
-  if(harmed||safes.length) step=["Make a safety plan","Whether you stay or go, plan for your safety now.",["Keep your phone charged, and save the numbers below, under a name only you'd recognise if you need to.","Agree a code word with someone you trust that means \"call the Gardaí\" or \"come and get me\".","Keep ID, bank cards, keys and any medication where you can grab them quickly.","Know which rooms you can get out of easily. Avoid the kitchen and bathroom in a row.","Talk to Women's Aid (1800 341 900) or Men's Aid (01 554 3811). They help with exactly this, including court orders that keep you safe."]];
-  else if(harming) step=["The time-out rule","Starting today, before anything else.",["When you notice anger building (heart racing, clenched jaw, raised voice), say \"I need a break\" and leave the room.","Take at least 30 minutes. Walk, breathe, don't drink, don't drive, and don't replay the argument.","Come back and talk only when you're calm. If it starts again, take another break.","Tell your partner about this rule at a calm moment, so they know you're coming back.","Contact MOVE Ireland about the Choices programme. It's free, and it's for people who want to stop."]];
+  if(harmedSev) step=["Make a safety plan","Whether you stay or go, plan for your safety now.",["Keep your phone charged, and save the numbers below, under a name only you'd recognise if you need to.","Agree a code word with someone you trust that means \"call the Gardaí\" or \"come and get me\".","Keep ID, bank cards, keys and any medication where you can grab them quickly.","Know which rooms you can get out of easily. Avoid the kitchen and bathroom in a row.","Talk to Women's Aid (1800 341 900) or Men's Aid (01 554 3811). They help with exactly this, including court orders that keep you safe."]];
+  else if(idx.some(k=>Q[k].sec==='them'&&Q[k].sev&&L[k]>=2)) step=["The time-out rule","Starting today, before anything else.",["When you notice anger building (heart racing, clenched jaw, raised voice), say \"I need a break\" and leave the room.","Take at least 30 minutes. Walk, breathe, don't drink, don't drive, and don't replay the argument.","Come back and talk only when you're calm. If it starts again, take another break.","Tell your partner about this rule at a calm moment, so they know you're coming back.","Contact MOVE Ireland about the Choices programme. It's free, and it's for people who want to stop."]];
+  else if(harmed) step=["Say it, and get support","What's happening to you isn't okay, and you don't have to sort it out alone.",["Pick a calm moment, not in the middle of a row.","Say it plainly, about what happens: \"When you go silent for days, I feel punished. I need us to talk instead.\"","Watch what happens next. A partner who cares will listen. If things get worse, or you start to feel afraid, that's a sign of control.","Talk to someone you trust. Women's Aid (1800 341 900) and Men's Aid (01 554 3811) help with emotional abuse too, not just violence.","If there's no fear or violence, couples counselling can help you both."]];
+  else if(harming) step=["Change one thing this week","You've been honest about what you do. That's the first step.",["When you're upset, say \"I need some space, I'll come back to this tonight\", and then come back.","Accept a no the first time, with no sulking or asking again.","After a row, apologise for your part and say what you'll do differently.","Ask your partner how it feels from their side, and listen without defending yourself.","Your GP or a counsellor can help you understand what's behind it."]];
   else step=["Fifteen minutes a day, just the two of you","Phones away. Talk about something other than jobs, money or the children.",["Ask one real question each day: \"What was the best part of your day?\"","Agree to talk about disagreements at a calm time, not in the heat of the moment.","If the same row keeps coming back, couples counselling can help."]];
   const summary=Q.map((q,k)=>`${LBL[L[k]].toUpperCase()} - ${q.q} ${q.o[ans[k]][0]}`).join('\n');
   const alarm=fire.length?`<section class="alarm"><h2>Act now</h2>
@@ -193,11 +201,12 @@ function result(){
     <li><strong>When one person pulls away, there's usually a reason:</strong> stress, low mood, pain, tiredness, hormones, medication, resentment, or something from the past. Talk about it outside the bedroom, without blame.</li>
     <li>Your GP is a good first step, as is a couples or sex therapist. This is common and treatable.</li></ul>`]);
   if(kids) notes.push(["The children",`<p>Children who live with abuse between adults are harmed by it, even if they're never hit, and even when the adults think they're asleep. Keeping them safe comes first. The <a href="/parenting-check/">parenting check</a> can help, and Women's Aid and Men's Aid support parents too.</p>`]);
-  const honest=harming||stops.length?`<section class="honest"><h2>The honest bit</h2><ul>
+  const honest=harmingSev?`<section class="honest"><h2>The honest bit</h2><ul>
     <li>Hitting, pushing, choking or threatening a partner is assault.</li>
+    <li>Anything sexual without your partner's consent is sexual assault, including in a relationship or marriage.</li>
     <li>Since 1 January 2019, coercive control (persistent controlling behaviour that has a serious effect on a partner or ex-partner) has been a criminal offence in Ireland.</li>
     <li>A partner can apply to court for a safety order, protection order or barring order, which can remove you from the home.</li></ul>
-    <p><strong>None of that has to happen.</strong> People who take responsibility and get help can change. Start with the time-out rule today.</p></section>`:'';
+    <p><strong>None of that has to happen.</strong> People who take responsibility and get help can change. Start with your plan today.</p></section>`:'';
   app.innerHTML=`<div class="verdict l${worst}"><h2>${V[worst][0]}</h2><p>${V[worst][1]}</p></div>
   <div class="counts">${LBL.map((t,k)=>n[k]?`<span class="count"><span class="lamp l${k}"></span>${n[k]} ${t}</span>`:'').join('')}</div>
   <div class="cols${fire.length?' two':''}">${alarm}${plan}</div>
@@ -210,7 +219,7 @@ function result(){
    <li>Women's Aid: 1800 341 900, free, any time</li>
    <li>Men's Aid: 01 554 3811, weekdays 9am to 5pm</li>
    <li>Rape Crisis Centre: 1800 77 8888, free, any time</li>
-   <li>MOVE Ireland's Choices programme, free, for men who want to stop being abusive: <a href="https://www.moveireland.ie/">moveireland.ie</a></li>
+   <li>MOVE Ireland's Choices programme, free, for men who want to stop being abusive: <a href="https://www.moveireland.ie/">moveireland.ie</a>. Anyone who wants to change how they treat a partner can also start with their GP or a counsellor.</li>
    ${drink?'<li>HSE Drugs and Alcohol Helpline: 1800 459 459</li>':''}
    <li>Samaritans: 116 123, any time</li>
    <li>In danger right now: 112 or 999</li></ul></div>
